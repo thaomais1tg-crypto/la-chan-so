@@ -1,0 +1,12 @@
+LÁ CHẮN SỐ — GÓI TRIỂN KHAI NETLIFY
+
+CẤU TRÚC PHẢI GIỮ NGUYÊN:
+- index.html (nằm ở thư mục gốc)
+- netlify.toml
+- netlify/functions/chat.js
+
+Đưa các tệp/thư mục trên lên thư mục gốc của repository GitHub. Không tải cả thư mục la-chan-so-netlify-package lồng thêm một cấp.
+
+Trên Netlify, giữ nguyên site hiện tại và kết nối repository này vào site hiện có. Biến môi trường GROQ_API_KEY phải được đặt trong Netlify, phạm vi Production (và Functions nếu giao diện có lựa chọn). Không ghi API key vào bất kỳ tệp nào.
+
+Gói này giữ nội dung chính từ HTML nguồn và thay iframe Google Apps Script cũ bằng chatbot gọi Netlify Function. Sau khi deploy cần kiểm tra chatbot thực tế; chưa thể đảm bảo API hoạt động cho đến khi Netlify build và cấu hình biến môi trường thành công.

@@ -1,0 +1,1972 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lá Chắn Số | An toàn trên không gian mạng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    background: #f4f7fc;
+    color: #172b4d;
+}
+
+header {
+    background: #071b3a;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #45b7ff;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #45b7ff;
+}
+
+.hero {
+    background: linear-gradient(135deg, #071b3a, #0756a5);
+    color: white;
+    padding: 100px 10%;
+    min-height: 450px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    max-width: 700px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    color: #dceaff;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 25px;
+    background: #38a9ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+section {
+    padding: 60px 10%;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #dce5f1;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #0756a5;
+}
+
+.card p {
+    line-height: 1.7;
+    color: #53657d;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+footer {
+    background: #071b3a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccd6e5;
+    border-radius: 8px;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ===== GIAO DIỆN CẨM NANG ĐIỆN TỬ ===== */
+.book-layout{
+ display:grid;
+ grid-template-columns:260px minmax(0,1fr);
+ gap:25px;
+ align-items:start;
+ margin-top:30px;
+}
+.book-sidebar{
+ background:#fff;
+ border:1px solid #e2eaf4;
+ border-radius:15px;
+ padding:22px;
+ position:sticky;
+ top:100px;
+ box-shadow:0 8px 25px rgba(15,48,85,.06);
+}
+.book-sidebar h3{color:#0756a5;margin-bottom:15px}
+.chapter-link{
+ display:block;width:100%;text-align:left;
+ border:0;background:transparent;padding:12px 10px;
+ border-radius:8px;margin:3px 0;cursor:pointer;
+ color:#52647a;font-size:14px;line-height:1.5;
+}
+.chapter-link:hover,.chapter-link.selected{
+ background:#eaf4ff;color:#0756a5;font-weight:bold;
+}
+.book-page{
+ background:linear-gradient(90deg,#e9edf2 0,#fff 3%,#fff 96%,#e7ebf0 100%);
+ border:1px solid #d7e0eb;border-radius:5px 16px 16px 5px;
+ padding:clamp(22px,5vw,55px);min-height:650px;
+ box-shadow:8px 12px 28px rgba(15,48,85,.13),inset 9px 0 14px rgba(25,55,90,.045);
+ transform-origin:left center;position:relative;perspective:1400px;
+}
+.book-page.is-turning-next{animation:bookTurnNext .42s ease;}
+.book-page.is-turning-prev{animation:bookTurnPrev .42s ease;}
+@keyframes bookTurnNext{0%{transform:rotateY(0);opacity:1}45%{transform:rotateY(-9deg);opacity:.72}100%{transform:rotateY(0);opacity:1}}
+@keyframes bookTurnPrev{0%{transform:rotateY(0);opacity:1}45%{transform:rotateY(9deg);opacity:.72}100%{transform:rotateY(0);opacity:1}}
+.book-page:after{content:"";position:absolute;top:0;bottom:0;left:0;width:13px;pointer-events:none;background:linear-gradient(90deg,rgba(8,34,66,.09),transparent)}
+.book-reader-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8291a3;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.book-page-number{font-variant-numeric:tabular-nums;color:#0756a5;font-weight:bold}
+.book-page-foot{display:flex;justify-content:space-between;border-top:1px solid #e7edf4;margin-top:35px;padding-top:13px;color:#8b98a8;font-size:11px}
+.book-label{
+ display:inline-block;background:#e9f4ff;color:#0756a5;
+ border-radius:30px;padding:7px 13px;font-size:12px;
+ font-weight:bold;letter-spacing:.5px;
+}
+.book-page h1{font-size:clamp(25px,4vw,36px);color:#092b53;margin:20px 0}
+.book-page h2{font-size:21px;color:#0756a5;margin:30px 0 12px}
+.book-page p{font-size:15px;line-height:1.95;color:#52647a;margin:10px 0}
+.book-page ul{padding-left:23px;color:#52647a;line-height:2}
+.book-note{
+ background:#edf6ff;border-left:4px solid #168ee8;
+ padding:18px 20px;border-radius:8px;margin:24px 0;
+ color:#24476c;line-height:1.8;
+}
+.book-warning{
+ background:#fff6e8;border-left:4px solid #f0a52b;
+ padding:18px 20px;border-radius:8px;margin:24px 0;
+ color:#76501a;line-height:1.8;
+}
+.book-controls{
+ display:flex;justify-content:space-between;gap:12px;
+ flex-wrap:wrap;margin-top:25px;padding-top:20px;
+ border-top:1px solid #e6edf5;
+}
+.book-controls button,.case-button{
+ border:0;border-radius:8px;padding:12px 17px;
+ background:#0756a5;color:white;cursor:pointer;
+}
+.book-controls button:disabled{opacity:.4;cursor:not-allowed}
+.book-progress{
+ height:6px;background:#e7edf5;border-radius:20px;
+ overflow:hidden;margin:15px 0 25px;
+}
+.book-progress span{
+ display:block;height:100%;background:#168ee8;
+ transition:width .2s;
+}
+.book-cover{
+ background:linear-gradient(140deg,#071b3a,#0756a5);
+ color:white;border-radius:15px;padding:35px 28px;
+ margin-bottom:25px;min-height:200px;
+ display:flex;flex-direction:column;justify-content:center;
+}
+.book-cover h2{color:white;font-size:28px;margin:12px 0}
+.book-cover p{color:#dceaff;line-height:1.8}
+.book-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.book-actions button{
+ padding:11px 15px;border-radius:8px;border:1px solid #cbd9e9;
+ background:white;color:#0756a5;cursor:pointer;font-weight:bold;
+}
+.book-actions button.primary{background:#0756a5;color:white;border-color:#0756a5}
+
+/* ===== HỒ SƠ LỪA ĐẢO ===== */
+.case-toolbar{
+ display:flex;gap:12px;flex-wrap:wrap;margin:25px 0;
+}
+.case-toolbar input{
+ flex:1;min-width:220px;padding:14px;
+ border:1px solid #d4dfeb;border-radius:9px;font-size:14px;
+}
+.case-toolbar select{
+ padding:13px;border:1px solid #d4dfeb;
+ border-radius:9px;background:white;color:#17375e;
+}
+.case-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:20px;margin-top:20px;
+}
+.case-card{
+ background:white;border:1px solid #e2eaf4;
+ border-radius:14px;overflow:hidden;
+ box-shadow:0 7px 24px rgba(15,48,85,.05);
+ display:flex;flex-direction:column;
+}
+.case-top{
+ background:linear-gradient(135deg,#0a2850,#0756a5);
+ color:white;padding:20px;
+}
+.case-top small{color:#b9dcff;letter-spacing:1px}
+.case-top h3{font-size:19px;line-height:1.5;margin-top:10px}
+.case-content{padding:20px;flex:1}
+.case-content p{font-size:14px;line-height:1.8;color:#586b82;margin:9px 0}
+.case-meta{font-size:12px;color:#7a8ba0;margin-bottom:10px}
+.case-risk{
+ display:inline-block;background:#fff0ed;color:#b74332;
+ padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;
+}
+.case-source{
+ display:inline-block;color:#0756a5;font-size:13px;
+ font-weight:bold;text-decoration:none;margin-top:12px;
+}
+.case-source:hover{text-decoration:underline}
+.case-empty{
+ grid-column:1/-1;text-align:center;background:white;
+ border-radius:12px;padding:40px;color:#6b7b8f;
+}
+.case-tip{
+ background:#edf6ff;border-radius:12px;padding:20px;
+ margin:25px 0;color:#24476c;line-height:1.8;
+}
+@media(max-width:800px){
+ .book-layout{grid-template-columns:1fr}
+ .book-sidebar{position:static}
+ .book-sidebar-list{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ .book-page{min-height:0}
+}
+@media print{
+ header,footer,.book-sidebar,.book-actions,.book-controls,
+ .book-progress,.intro,.no-print{display:none!important}
+ body{background:white}
+ .page{display:none!important}
+ #guide{display:block!important}
+ #guide section{padding:0}
+ .book-layout{display:block}
+ .book-page{box-shadow:none;border:0;padding:0;min-height:0}
+ .print-chapter{page-break-before:always}
+}
+
+
+/* ===== BỔ SUNG GIAO DIỆN CẨM NANG ===== */
+.guide-intro{padding:55px 10% 10px}
+.guide-intro p{color:#5c6f86;line-height:1.8;max-width:850px}
+.book-layout{padding:20px 10% 65px}
+.book-sidebar-list{max-height:65vh;overflow:auto}
+.book-page{overflow:hidden}
+.book-page h2{line-height:1.45}
+.book-page .book-cover{margin-bottom:28px}
+
+/* ===== HỒ SƠ VỤ ÁN DẠNG BÁO CHÍ ===== */
+.news-wrap{padding:55px 8% 70px;max-width:1500px;margin:auto}
+.news-masthead{border-top:5px solid #0b2e57;border-bottom:1px solid #cbd7e5;padding:18px 0 22px;margin-bottom:22px}
+.news-eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#1685d2}
+.news-masthead h1{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);color:#092b53;margin:9px 0}
+.news-masthead p{color:#62758c;line-height:1.7}
+.news-disclaimer{background:#fff7e9;border-left:4px solid #e5a23b;padding:14px 17px;border-radius:7px;color:#6e501e;line-height:1.7;margin:22px 0}
+.news-feature{display:grid;grid-template-columns:1.1fr 1fr;background:#092b53;color:#fff;border-radius:16px;overflow:hidden;margin:25px 0 35px;min-height:300px}
+.news-feature img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.news-feature-copy{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center}
+.news-feature-copy small{color:#9dd4ff;font-weight:800;letter-spacing:1.2px}
+.news-feature-copy h2{font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);line-height:1.35;margin:13px 0}
+.news-feature-copy p{color:#d7e6f6;line-height:1.8}
+.news-feature-copy button,.news-read{align-self:flex-start;margin-top:18px;background:#168ee8;color:#fff;border:0;border-radius:7px;padding:11px 16px;font-weight:bold;cursor:pointer}
+.news-section-heading{display:flex;justify-content:space-between;gap:15px;align-items:end;border-bottom:2px solid #0b2e57;padding-bottom:12px;margin:30px 0 18px}
+.news-section-heading h2{font-family:Georgia,serif;color:#092b53;font-size:27px;margin:0}
+.news-section-heading span{font-size:13px;color:#718198}
+.news-tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}
+.news-tools input,.news-tools select{padding:13px 14px;border:1px solid #d2deeb;border-radius:8px;background:white;color:#17375e;font-size:14px}
+.news-tools input{flex:1;min-width:220px}
+.news-tools select{min-width:210px}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.news-card{background:#fff;border:1px solid #e1e9f2;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 7px 22px rgba(15,48,85,.055)}
+.news-card img{width:100%;height:205px;object-fit:cover;background:#e8eef5}
+.news-card-copy{padding:19px;display:flex;flex-direction:column;flex:1}
+.news-card-copy small{font-size:11px;color:#0877bd;font-weight:800;letter-spacing:.7px}
+.news-card-copy h3{font-family:Georgia,serif;color:#102f53;font-size:20px;line-height:1.4;margin:9px 0}
+.news-card-copy .news-date{font-size:12px;color:#8190a2;margin-bottom:10px}
+.news-card-copy p{font-size:14px;line-height:1.75;color:#596d83}
+.news-card-copy button{align-self:flex-start;margin-top:auto;padding:10px 0 0;border:0;background:none;color:#0877bd;font-weight:bold;cursor:pointer}
+.news-caption{font-size:11px;color:#77879a;padding:8px 12px;background:#f7f9fc;line-height:1.5}
+.news-empty{grid-column:1/-1;padding:35px;text-align:center;background:#fff;border-radius:12px;color:#65778c}
+.news-modal{display:none;position:fixed;inset:0;background:rgba(4,18,38,.78);z-index:1000;padding:25px;overflow:auto}
+.news-modal.open{display:block}
+.news-modal-inner{position:relative;background:#fff;max-width:900px;margin:20px auto;border-radius:14px;padding:clamp(22px,5vw,55px);color:#263d57}
+.news-close{position:sticky;top:0;float:right;border:0;border-radius:50%;width:38px;height:38px;background:#eaf2fa;color:#12395f;font-size:20px;cursor:pointer}
+.article-kicker{font-size:12px;font-weight:bold;letter-spacing:1px;color:#0877bd}
+.article-title{font-family:Georgia,serif;font-size:clamp(27px,4vw,40px);line-height:1.3;color:#092b53;margin:12px 0}
+.article-meta{color:#78889b;font-size:13px;margin-bottom:22px}
+.article-lead{font-size:18px;line-height:1.8;color:#314d6c;font-weight:600}
+.article-hero{width:100%;max-height:480px;object-fit:contain;background:#edf1f6;border-radius:9px;margin:22px 0 8px}
+.article-caption{font-size:12px;color:#78889b;line-height:1.6;margin-bottom:25px}
+.article-body p{font-size:15px;line-height:1.95;color:#465c74;margin:15px 0}
+.article-body h3{font-size:21px;color:#0756a5;margin:28px 0 8px}
+.article-facts{background:#f1f6fb;border-radius:10px;padding:18px 22px;margin:20px 0}
+.article-facts ul{padding-left:20px;line-height:1.9;color:#425a73}
+.article-source{display:inline-block;margin-top:20px;color:#0877bd;font-weight:bold;overflow-wrap:anywhere}
+.article-legal{font-size:12px;color:#7b8999;border-top:1px solid #e3eaf2;padding-top:15px;margin-top:25px;line-height:1.7}
+@media(max-width:950px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.news-wrap{padding:35px 5% 50px}.news-feature{grid-template-columns:1fr}.news-feature img{min-height:210px;height:220px}.news-grid{grid-template-columns:1fr}.news-section-heading{align-items:start;flex-direction:column}.news-tools select{width:100%}.news-modal{padding:8px}.news-modal-inner{margin:8px auto}}
+
+
+/* ===== BÌA HỒ SƠ VÀ NỘI DUNG HỒ SƠ CHI TIẾT ===== */
+.news-card{cursor:default}
+.news-card .case-cover{height:245px;position:relative;background:#0a2345;overflow:hidden}
+.news-card .case-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.news-card:hover .case-cover img{transform:scale(1.045)}
+.case-cover-tag{position:absolute;left:12px;bottom:12px;background:rgba(5,22,45,.88);color:#fff;padding:7px 10px;border-radius:5px;font-size:10px;letter-spacing:.8px;font-weight:bold}
+.dossier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0}
+.dossier-field{background:#f2f6fb;border:1px solid #e1e9f2;border-radius:9px;padding:15px}
+.dossier-field b{display:block;color:#0756a5;font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:7px}
+.dossier-field p{margin:0;font-size:14px;line-height:1.75;color:#435a73}
+.article-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.article-gallery figure{margin:0;background:#f2f5f8;border-radius:9px;overflow:hidden}
+.article-gallery img{width:100%;height:210px;object-fit:cover;display:block}
+.article-gallery figcaption{padding:9px 11px;font-size:11px;color:#687b90;line-height:1.55}
+@media(max-width:650px){.dossier-grid,.article-gallery{grid-template-columns:1fr}.article-gallery img{height:auto;max-height:280px}}
+
+
+/* ===== FLIPBOOK ONLINE: KHUNG SÁCH + PHÔNG NỀN SINH ĐỘNG ===== */
+#guide{position:relative;isolation:isolate;overflow:hidden;background:
+ radial-gradient(ellipse at 12% 15%,rgba(82,190,255,.23),transparent 28%),
+ radial-gradient(ellipse at 88% 70%,rgba(111,91,220,.20),transparent 30%),
+ linear-gradient(135deg,#071b3a 0%,#103d70 48%,#172b58 100%);}
+#guide:before,#guide:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
+#guide:before{width:380px;height:380px;top:210px;left:-170px;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}
+#guide:after{width:470px;height:470px;right:-220px;bottom:70px;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 32px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
+#guide .guide-intro{position:relative;color:#fff;padding-top:55px}
+#guide .guide-intro h2{color:#fff;margin:16px 0 10px}
+#guide .guide-intro p{color:#d4e8ff}
+#guide .guide-intro .book-label{background:rgba(105,190,255,.16);color:#bde5ff;border:1px solid rgba(189,229,255,.25)}
+#guide .book-layout{position:relative;grid-template-columns:230px minmax(0,1fr);gap:25px;align-items:stretch}
+#guide .book-sidebar{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.55);box-shadow:0 20px 55px rgba(0,0,0,.22);backdrop-filter:blur(12px)}
+#guide .book-page{min-height:760px;padding:clamp(25px,5vw,64px);border:0;border-radius:5px 18px 18px 5px;background:linear-gradient(90deg,#dfe5ed 0,#fffdf8 2.5%,#fffdf8 96%,#e8e2d7 100%);box-shadow:0 24px 65px rgba(0,0,0,.34),inset 12px 0 18px rgba(26,48,75,.07),inset -3px 0 5px rgba(110,90,60,.10);transform-style:preserve-3d;transform-origin:left center;}
+#guide .book-page:before{content:"";position:absolute;left:-9px;top:8px;bottom:8px;width:9px;border-radius:4px 0 0 4px;background:repeating-linear-gradient(180deg,#d5dce5 0 2px,#f8fafc 2px 4px);box-shadow:-3px 2px 7px rgba(0,0,0,.15)}
+#guide .book-page:after{width:22px;background:linear-gradient(90deg,rgba(25,42,62,.12),rgba(25,42,62,.025),transparent)}
+#guide .book-page.is-turning-next{animation:realFlipNext .68s cubic-bezier(.22,.75,.25,1)}
+#guide .book-page.is-turning-prev{animation:realFlipPrev .68s cubic-bezier(.22,.75,.25,1)}
+@keyframes realFlipNext{0%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}38%{transform:perspective(1800px) rotateY(-17deg);filter:brightness(.88);box-shadow:0 25px 60px rgba(0,0,0,.25)}100%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}}
+@keyframes realFlipPrev{0%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}38%{transform:perspective(1800px) rotateY(17deg);filter:brightness(.88)}100%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}}
+#guide .book-cover{position:relative;overflow:hidden;min-height:220px;padding:34px;border-radius:12px;background:radial-gradient(circle at 80% 20%,rgba(91,194,255,.4),transparent 30%),linear-gradient(135deg,#071b3a,#0756a5 58%,#183d76);box-shadow:0 12px 28px rgba(7,27,58,.2)}
+#guide .book-cover:after{content:"✦";position:absolute;right:35px;top:15px;font-size:110px;color:rgba(255,255,255,.12);line-height:1}
+#guide .book-cover span{font-size:11px;letter-spacing:1.5px;color:#bfe5ff}
+#guide .book-cover h2{font-size:clamp(25px,3.5vw,36px);letter-spacing:1px;max-width:500px}
+#guide .book-progress{background:#e4e9ef;height:5px}
+#guide .book-progress span{background:linear-gradient(90deg,#168ee8,#55c4ff)}
+#guide .book-page h1,#guide .book-page h2{font-family:"Be Vietnam Pro",Arial,sans-serif;letter-spacing:-.35px}
+#guide .book-page p,#guide .book-page li{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#465a70}
+#guide .book-controls button{font-family:inherit;transition:transform .2s,box-shadow .2s}
+#guide .book-controls button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(7,86,165,.22)}
+#guide .book-actions button{font-family:inherit}
+/* ===== FONT TIẾNG VIỆT ĐỒNG NHẤT CHO HỒ SƠ BÁO CHÍ ===== */
+#cases,#cases * ,#newsModal,#newsModal *{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-synthesis:none;}
+.news-masthead h1,.news-feature-copy h2,.news-section-heading h2,.news-card-copy h3,.article-title{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-weight:800;letter-spacing:-.45px}
+.article-body h3{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-weight:700}
+.news-card-copy p,.article-body p,.article-lead,.dossier-field p,.article-facts li{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+@media(max-width:800px){#guide .book-layout{grid-template-columns:1fr}#guide .book-sidebar{position:relative}#guide .book-page{min-height:0}}
+@media(max-width:600px){#guide .book-page{padding:24px 20px}#guide .book-cover{min-height:190px;padding:25px}#guide .book-controls button{flex:1;min-width:130px}}
+@media(prefers-reduced-motion:reduce){#guide .book-page.is-turning-next,#guide .book-page.is-turning-prev{animation:none}}
+
+/* ===== FLIPBOOK MO PHONG SACH THAT - PHIEN BAN NANG CAP ===== */
+#guide{background:#f4f5fb}
+#guide .guide-intro{max-width:1400px;margin:auto;padding-top:48px}
+#guide .guide-intro .book-label{background:#eee9ff;color:#5120bf}
+#guide .guide-intro h2{color:#16123b;font-size:clamp(28px,4vw,42px);letter-spacing:-.7px}
+#guide .guide-intro p{max-width:900px;color:#65647e}
+#guide .book-layout{max-width:1600px;margin:24px auto 0;padding:30px clamp(16px,4vw,60px) 65px;grid-template-columns:235px minmax(0,1fr);gap:26px;background:
+ radial-gradient(circle at 14% 18%,rgba(137,92,255,.35),transparent 20%),
+ radial-gradient(circle at 90% 82%,rgba(23,177,255,.22),transparent 23%),
+ linear-gradient(135deg,#21006d 0%,#3a08b9 46%,#17005b 100%);position:relative;isolation:isolate}
+#guide .book-layout:before,#guide .book-layout:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;width:310px;height:310px;z-index:-1}
+#guide .book-layout:before{left:-110px;top:15px}
+#guide .book-layout:after{right:-120px;bottom:10px;width:420px;height:420px}
+#guide .book-sidebar{background:rgba(14,5,61,.72);border:1px solid rgba(255,255,255,.15);border-radius:17px;color:white;box-shadow:0 18px 40px rgba(9,0,39,.28);backdrop-filter:blur(12px)}
+#guide .book-sidebar h3{color:#fff;letter-spacing:1.2px}
+#guide .book-sidebar p{color:#d5cbff!important}
+#guide .chapter-link{color:#d7d0f6;border:1px solid transparent}
+#guide .chapter-link:hover,#guide .chapter-link.selected{background:rgba(151,115,255,.24);border-color:rgba(205,188,255,.35);color:#fff}
+#guide .book-page{background:transparent;border:0;border-radius:0;padding:0;min-height:0;box-shadow:none;perspective:1800px;overflow:visible}
+#guide .book-page:after{display:none}
+#guide .book-spread{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);max-width:1050px;min-height:700px;margin:0 auto;position:relative;filter:drop-shadow(0 24px 32px rgba(4,0,30,.38))}
+#guide .book-left-leaf,#guide .book-right-leaf{position:relative;min-width:0;overflow:hidden}
+#guide .book-left-leaf{background:linear-gradient(110deg,#f8f5ff,#e9e4ff 80%,#ddd5fa);padding:clamp(24px,4vw,48px);border-radius:8px 0 0 8px;color:#24125f;box-shadow:inset -16px 0 22px rgba(41,18,94,.11),inset 0 0 0 1px rgba(255,255,255,.8)}
+#guide .book-left-leaf:after{content:"";position:absolute;top:0;right:0;width:18px;height:100%;background:linear-gradient(90deg,rgba(39,17,88,.16),transparent);pointer-events:none}
+#guide .book-right-leaf{background:linear-gradient(90deg,#e9e4d9 0,#fffdf7 2%,#fffefa 100%);padding:clamp(24px,4vw,48px);border-radius:0 8px 8px 0;box-shadow:inset 15px 0 24px rgba(49,38,20,.09),inset 0 0 0 1px #fff;transform-origin:left center}
+#guide .book-right-leaf:before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,rgba(75,56,31,.13),transparent);pointer-events:none}
+/* Tờ giấy phủ lên trang mới và xoay trọn 180 độ quanh gáy sách */
+#guide .book-spread{perspective:2200px;transform-style:preserve-3d}
+#guide .page-turn-sheet{
+ position:absolute!important;top:0;left:43.0%;width:57.0%;height:100%;
+ z-index:8;margin:0;transform-style:preserve-3d;
+ backface-visibility:hidden;transform-origin:left center;
+ pointer-events:none;border-radius:0 8px 8px 0;
+}
+#guide .page-turn-sheet.turn-next{animation:fullPageNext .82s cubic-bezier(.48,.02,.22,1) forwards}
+#guide .page-turn-sheet.turn-prev{animation:fullPagePrev .82s cubic-bezier(.48,.02,.22,1) forwards}
+#guide .page-turn-sheet:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(38,25,10,.2),transparent 18%,transparent 78%,rgba(38,25,10,.12));
+}
+@keyframes fullPageNext{
+ 0%{transform:rotateY(0deg);filter:brightness(1);box-shadow:0 0 0 rgba(0,0,0,0)}
+ 35%{filter:brightness(.88);box-shadow:-18px 12px 28px rgba(0,0,0,.22)}
+ 100%{transform:rotateY(-180deg);filter:brightness(.82);box-shadow:-26px 14px 35px rgba(0,0,0,.18)}
+}
+@keyframes fullPagePrev{
+ 0%{transform:rotateY(0deg);filter:brightness(1)}
+ 35%{filter:brightness(.88);box-shadow:18px 12px 28px rgba(0,0,0,.22)}
+ 100%{transform:rotateY(180deg);filter:brightness(.82);box-shadow:26px 14px 35px rgba(0,0,0,.18)}
+}
+#guide .leaf-brand{font-size:12px;font-weight:900;letter-spacing:2px;color:#4c26a6}
+#guide .leaf-brand span{color:#f29a42}
+#guide .leaf-emblem{font-size:76px;margin:70px 0 22px;filter:drop-shadow(0 10px 7px rgba(54,28,117,.2))}
+#guide .leaf-kicker{font-size:10px;letter-spacing:2.4px;font-weight:800;color:#7a65b7}
+#guide .book-left-leaf h3{font-size:clamp(30px,4vw,49px);line-height:1.08;color:#24125f;margin:14px 0 22px;letter-spacing:-1.5px}
+#guide .book-left-leaf h3 em{color:#ed654e;font-style:normal}
+#guide .leaf-quote{font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.8;color:#65558c;max-width:330px}
+#guide .leaf-rule{width:52px;height:4px;background:#ed654e;border-radius:5px;margin:32px 0}
+#guide .leaf-current small{display:block;font-size:9px;letter-spacing:1.8px;color:#9385b9;margin-bottom:9px}
+#guide .leaf-current strong{display:block;color:#4c26a6;font-size:13px;letter-spacing:1px}
+#guide .leaf-current span{display:block;color:#746a8e;font-size:12px;line-height:1.5;margin-top:6px}
+#guide .leaf-bottom{position:absolute;left:clamp(24px,4vw,48px);right:clamp(24px,4vw,48px);bottom:24px;display:flex;justify-content:space-between;color:#9b91b5;font-size:9px;letter-spacing:1px}
+#guide .book-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#9a8f7d;font-size:9px;letter-spacing:1.3px;font-weight:800;margin-bottom:20px}
+#guide .book-page-number{color:#6c42bb}
+#guide .book-progress{height:3px;background:#eee9e1;margin:0 0 20px}
+#guide .book-progress span{background:linear-gradient(90deg,#6540c8,#ef795f)}
+#guide .book-label{background:#eee9ff;color:#6338bd;border-radius:3px;padding:6px 10px;font-size:9px;letter-spacing:1px}
+#guide #chapterContent{position:relative;z-index:1}
+#guide .chapter-overline{font-size:9px;letter-spacing:1.8px;color:#a28f73;font-weight:800;margin:17px 0 10px}
+#guide .book-right-leaf h1{font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.22;color:#2a1a50;margin:8px 0 10px;letter-spacing:-.8px}
+#guide .chapter-subtitle{font-family:Georgia,serif;font-style:italic;color:#897d9e;font-size:14px!important;line-height:1.65!important}
+
+#guide .book-right-leaf{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9b9e7 #f5f0e7}
+#guide .chapter-illustration{position:relative;overflow:hidden;margin:18px 0 22px;padding:17px 16px 15px;border-radius:13px;background:radial-gradient(circle at 88% 10%,rgba(255,255,255,.55),transparent 28%),linear-gradient(135deg,#eee8ff,#f9e9e3 58%,#e8f2ff);border:1px solid #e5d9f7;box-shadow:0 9px 20px rgba(69,43,112,.08)}
+#guide .chapter-illustration:after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(104,73,161,.13);border-radius:50%;right:-45px;top:-55px;box-shadow:0 0 0 15px rgba(255,255,255,.12),0 0 0 32px rgba(255,255,255,.1)}
+#guide .illustration-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+#guide .illustration-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.75);font-size:28px;box-shadow:0 5px 14px rgba(55,35,90,.1)}
+#guide .illustration-head strong{display:block;font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:14px;color:#39236e}
+#guide .illustration-head small{display:block;margin-top:4px;font-size:8px;letter-spacing:1.1px;color:#927eac;font-weight:800}
+#guide .illustration-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;position:relative;z-index:1}
+#guide .illustration-card{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:9px;padding:10px 9px;min-height:78px}
+#guide .illustration-card b{display:block;font-size:10px;color:#e7795f;margin-bottom:4px}
+#guide .illustration-card strong{display:block;font-size:10px;color:#4b3478}
+#guide .illustration-card span{display:block;font-size:9px;line-height:1.45;color:#81748e;margin-top:3px}
+#guide .chapter-deep-section{padding-left:12px;border-left:2px solid #e9dff7;margin:17px 0}
+#guide .chapter-deep-section h2{margin-top:0}
+#guide .chapter-deep-section p{margin-bottom:0}
+#guide .chapter-endline{margin:20px 0;padding:12px 14px;border-radius:8px;background:linear-gradient(100deg,#38226f,#7352aa);color:#fff;font-size:11px;line-height:1.7}
+#guide .chapter-endline b{display:block;color:#ffd4a6;font-size:9px;letter-spacing:1.3px;margin-bottom:4px}
+@media(max-width:700px){#guide .illustration-cards{grid-template-columns:1fr}#guide .illustration-card{min-height:0}}
+#guide .chapter-intro{border-left:3px solid #ed765b;padding:9px 13px;background:#fbf2ed;color:#77645e;font-size:12px;line-height:1.7;margin:18px 0 23px}
+#guide .book-right-leaf h2{font-size:15px;color:#5731a1;margin:21px 0 7px;line-height:1.45;display:flex;gap:9px;align-items:flex-start}
+#guide .book-right-leaf h2 span{font-size:10px;color:#e7795f;border:1px solid #f0c5b7;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+#guide .book-right-leaf p{font-size:12px;line-height:1.8;color:#625b6b;margin:7px 0}
+#guide .book-note,#guide .book-warning{padding:13px 15px;border-radius:4px;margin:17px 0;font-size:12px;line-height:1.75}
+#guide .book-note{background:#f0edfb;border-left:3px solid #7653c8;color:#51417a}
+#guide .book-warning{background:#fff1e9;border-left:3px solid #ed795d;color:#80533f}
+#guide .book-note p,#guide .book-warning p{margin:6px 0 0;color:inherit}
+#guide .book-practice{margin:24px 0 12px;padding:17px;background:#f6f3ff;border:1px solid #e7defe;border-radius:6px}
+#guide .practice-tag{font-size:9px;letter-spacing:1.7px;font-weight:900;color:#ed765b}
+#guide .book-practice h2{display:block;color:#43247f;margin:8px 0}
+#guide .book-practice h2:before{display:none}
+#guide .book-practice h3{font-size:12px;color:#5731a1;margin:14px 0 5px}
+#guide .book-practice ol{padding-left:19px;color:#625b6b;font-size:11px;line-height:1.75}
+#guide .book-practice li{padding:2px 0}
+#guide .practice-tip{background:#fff;border-radius:4px;padding:11px;margin-top:12px;color:#64547e;font-size:11px;line-height:1.7}
+#guide .practice-tip b{color:#6b43b9;font-size:9px;letter-spacing:1px}
+#guide .book-page-foot{border-top:1px solid #eee9e1;margin-top:24px;padding-top:10px;color:#b0a695;font-size:8px;letter-spacing:.5px}
+#guide .book-controls{border:0;justify-content:center;align-items:center;margin:24px auto 0;padding:0;gap:18px}
+#guide .book-controls button{background:linear-gradient(135deg,#fff,#eee9ff);border:1px solid rgba(255,255,255,.45);color:#351579;border-radius:30px;padding:12px 21px;box-shadow:0 7px 18px rgba(9,0,39,.2);font-weight:800}
+#guide .book-controls button:disabled{opacity:.38}
+#guide .book-hint{color:#e5dcff;font-size:11px}
+#guide .book-actions{text-align:center;margin-top:17px}
+#guide .book-actions button{background:#f07b5f;color:white;border:0;border-radius:30px;padding:12px 23px;font-weight:800;cursor:pointer}
+@media(max-width:1000px){
+ #guide .book-layout{grid-template-columns:1fr}
+ #guide .book-sidebar{position:relative;top:auto}
+ #guide .book-sidebar-list{max-height:180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ #guide .book-spread{min-height:0}
+}
+@media(max-width:680px){
+ #guide .book-layout{padding:20px 12px 45px}
+ #guide .book-spread{grid-template-columns:1fr;filter:drop-shadow(0 14px 18px rgba(4,0,30,.32))}
+ #guide .book-left-leaf{display:none}
+ #guide .book-right-leaf{border-radius:8px;padding:24px 20px;min-height:650px}
+ #guide .book-sidebar-list{grid-template-columns:1fr}
+ #guide .book-controls{gap:8px;flex-wrap:wrap}
+ #guide .book-controls button{padding:10px 14px;font-size:12px}
+ #guide .book-hint{width:100%;order:3;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #guide .book-page.is-turning-next .book-right-leaf,#guide .book-page.is-turning-prev .book-right-leaf{animation:none}
+}
+
+
+/* ===== THƯ VIỆN THỦ ĐOẠN: PHÂN BIỆT VỚI HỒ SƠ VỤ ÁN ===== */
+.alert-library-heading{margin-top:48px}
+.alert-library-intro{color:#60738a;line-height:1.85;margin:0 0 18px;max-width:1050px}
+.alert-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.alert-pattern-card{background:#fff;border:1px solid #dce6f1;border-radius:13px;padding:21px;box-shadow:0 7px 22px rgba(15,48,85,.045);display:flex;flex-direction:column;gap:11px}
+.alert-pattern-card .alert-type{font-size:11px;font-weight:800;letter-spacing:.9px;color:#0877bd}
+.alert-pattern-card h3{font-size:19px;line-height:1.45;color:#102f53;margin:0}
+.alert-pattern-card .alert-meta{font-size:12px;color:#8290a2}
+.alert-pattern-card .alert-risk{align-self:flex-start;border-radius:5px;background:#fff1e8;color:#a34d1b;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.4px}
+.alert-pattern-card p{font-size:13px;line-height:1.8;color:#586d84;margin:0}
+.alert-pattern-card p b{color:#294767}
+.alert-pattern-card .alert-source{margin-top:auto;padding-top:5px;color:#0877bd;font-size:13px;font-weight:700;text-decoration:none}
+.alert-pattern-card .alert-source:hover{text-decoration:underline}
+@media(max-width:950px){.alert-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.alert-library-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+</style>
+
+<style>
+.case-cover-placeholder{height:100%;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px;text-align:center;color:#d9edff;background:radial-gradient(circle at 75% 20%,rgba(65,166,255,.35),transparent 35%),linear-gradient(135deg,#071b3a,#0756a5)}
+.case-cover-placeholder span{font-size:48px}
+.case-cover-placeholder b{font-size:15px;letter-spacing:1.5px}
+.case-cover-placeholder small{font-size:10px;letter-spacing:1px;color:#a9d6ff}
+</style>
+
+<style>
+/* ===== IMMERSIVE LANDING PAGE – lấy cảm hứng từ giao diện tham chiếu ===== */
+body:has(#home.active)>header{display:none}
+.home-landing{background:#070d22!important;color:#f7fbff;overflow:hidden}
+.landing-shell{position:relative;isolation:isolate;min-height:calc(100vh - 0px);min-height: min(940px,100vh);display:flex;align-items:center;justify-content:center;padding:70px 7.5% 58px;background:radial-gradient(ellipse at 77% 12%,rgba(101,61,191,.34),transparent 34%),radial-gradient(ellipse at 20% 48%,rgba(0,157,205,.2),transparent 38%),linear-gradient(115deg,#071a2c 0%,#09142e 48%,#171039 100%)}
+.landing-grid{position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(139,190,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(139,190,255,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 85%,transparent)}
+.landing-orbit{position:absolute;border:1px solid rgba(145,190,255,.12);border-radius:50%;pointer-events:none;z-index:-1}.orbit-one{width:620px;height:620px;left:-330px;top:-285px;box-shadow:0 0 0 45px rgba(90,170,230,.025),0 0 0 90px rgba(90,170,230,.02)}.orbit-two{width:650px;height:650px;right:-360px;bottom:-470px;box-shadow:0 0 0 45px rgba(170,120,255,.035),0 0 0 90px rgba(170,120,255,.025)}
+.landing-glow{position:absolute;width:5px;height:5px;border-radius:50%;box-shadow:0 0 15px 5px currentColor;pointer-events:none}.glow-blue{color:#5bdcff;left:56%;top:59%}.glow-violet{color:#b48cff;right:14%;top:39%}
+.landing-content{width:min(1220px,100%);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);align-items:center;gap:7%;position:relative;z-index:1}
+.landing-copy{max-width:650px}.landing-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(150,218,255,.24);background:rgba(98,175,220,.12);border-radius:30px;padding:8px 14px;color:#bce8ff;font-size:11px;font-weight:800;letter-spacing:1.4px;margin-bottom:24px}.online-dot,.journey-online i{width:9px;height:9px;border-radius:50%;background:#4bc7a3;display:inline-block;box-shadow:0 0 12px rgba(75,199,163,.55)}
+.landing-copy h1{font-size:clamp(52px,6.1vw,88px);line-height:.99;letter-spacing:-3.8px;font-weight:800;color:#fff;margin:0 0 18px;max-width:680px}.landing-copy h1 span{background:linear-gradient(95deg,#d5f4ff 5%,#81c9ff 48%,#c1a4ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.landing-copy>p{font-size:clamp(15px,1.35vw,19px);line-height:1.8;color:#d1e1f5;max-width:610px;margin:0}
+.landing-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}.landing-actions button{border-radius:30px;padding:14px 21px;font:700 13px Arial,sans-serif;font-family:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}.landing-actions button:hover{transform:translateY(-2px)}.landing-primary{border:0;color:white;background:linear-gradient(110deg,#159fe9,#6a45dc);box-shadow:0 10px 30px rgba(46,107,227,.25)}.landing-primary span{font-size:18px;margin-left:8px}.landing-secondary{color:#f2f6ff;background:rgba(255,255,255,.07);border:1px solid rgba(205,224,255,.22)}
+.landing-hint{display:flex;align-items:center;gap:12px;color:#8caed6;font-size:10px;letter-spacing:.8px;margin-top:21px}.mouse-icon{width:25px;height:39px;border:1px solid rgba(197,220,255,.55);border-radius:15px;display:inline-flex;justify-content:center;padding-top:8px}.mouse-icon i{width:3px;height:7px;background:#e3f3ff;border-radius:5px;animation:mouseScroll 1.5s infinite}@keyframes mouseScroll{0%{transform:translateY(0);opacity:1}80%{transform:translateY(8px);opacity:0}100%{opacity:0}}
+.journey-card{position:relative;border:1px solid rgba(174,193,255,.18);border-radius:27px;padding:22px 20px 20px;background:linear-gradient(145deg,rgba(18,29,65,.88),rgba(26,17,57,.86));box-shadow:0 25px 80px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(18px);max-width:410px;width:100%;justify-self:center;transform:rotate(-1deg)}.journey-top{display:flex;justify-content:space-between;align-items:center;color:#f1f5ff;font-size:9px;font-weight:800;letter-spacing:1.1px}.journey-online{color:#56c99f;display:flex;align-items:center;gap:7px;font-size:9px}.journey-online i{width:6px;height:6px}.journey-card h2{font-size:23px;color:white;margin:20px 0 5px;letter-spacing:-.6px}.journey-desc{font-size:11px;line-height:1.6;color:#9aa9c8;margin:0 0 17px}.journey-menu{display:grid;gap:8px;position:relative;z-index:2}.journey-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px;border-radius:16px;border:1px solid rgba(196,205,255,.09);background:rgba(255,255,255,.055);color:white;cursor:pointer;transition:.2s}.journey-item:hover,.journey-item.active{background:linear-gradient(100deg,rgba(35,117,173,.32),rgba(92,61,173,.32));border-color:rgba(119,166,255,.35);transform:translateX(3px)}.journey-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(169,191,255,.12);color:#9ddfff;font-size:19px;flex:none}.journey-item>span:nth-child(2){display:grid;gap:2px;min-width:0}.journey-item b{font-size:11px;color:#e7efff}.journey-item small{font-size:9px;color:#899bbd}.journey-item em{font-style:normal;color:#9eb1d1;margin-left:auto}.journey-shield{position:absolute;z-index:1;pointer-events:none;left:50%;top:48%;transform:translate(-50%,-50%);width:130px;height:160px;display:grid;place-items:center;opacity:.58;filter:drop-shadow(0 0 25px rgba(65,160,255,.35))}.journey-shield:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(71,168,255,.5),rgba(110,81,228,.55));clip-path:polygon(50% 0,96% 19%,88% 68%,50% 100%,12% 68%,4% 19%);border:1px solid rgba(165,215,255,.4)}.journey-shield span{font-size:54px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3));z-index:1}
+.landing-footer{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(166,192,231,.48);font-size:9px;letter-spacing:2px}.home-more{background:#f4f7fc;color:#172b4d;padding:60px 10%}.home-more>h2{font-size:30px;margin:15px 0}.home-more>p{color:#64758b;line-height:1.8;max-width:700px}
+@media(max-width:900px){.landing-shell{padding:65px 6% 65px}.landing-content{grid-template-columns:1fr;gap:42px}.landing-copy{max-width:720px}.journey-card{max-width:560px;justify-self:start}.landing-copy h1{font-size:clamp(48px,10vw,76px)}}
+@media(max-width:520px){.landing-shell{padding:48px 20px 60px;min-height:auto}.landing-content{gap:35px}.landing-copy h1{font-size:49px;letter-spacing:-2.5px}.landing-copy>p{font-size:14px}.landing-actions{gap:9px}.landing-actions button{padding:12px 15px;font-size:11px}.journey-card{padding:19px 15px;border-radius:21px}.journey-shield{opacity:.28}.landing-footer{font-size:8px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.mouse-icon i{animation:none}.landing-actions button,.journey-item{transition:none}}
+</style>
+
+<style>
+.lcs-chat-wrap{max-width:1050px;margin:0 auto;padding:clamp(28px,5vw,64px) 18px 60px;color:#eaf3ff;background:radial-gradient(circle at 10% 0%,rgba(0,174,255,.16),transparent 32%),radial-gradient(circle at 90% 15%,rgba(135,83,255,.18),transparent 30%)}
+.lcs-chat-heading{text-align:center;margin-bottom:28px}.lcs-chat-kicker{font-size:11px;letter-spacing:2px;color:#55c9ff;font-weight:800}.lcs-chat-heading h1{font-size:clamp(27px,4vw,42px);margin:12px 0;color:#fff}.lcs-chat-heading p{color:#b8c9df;line-height:1.7}.lcs-chat-card{max-width:850px;margin:auto;border:1px solid rgba(132,190,255,.25);border-radius:24px;background:linear-gradient(145deg,rgba(10,28,58,.97),rgba(13,24,49,.98));box-shadow:0 25px 80px rgba(0,0,0,.28);overflow:hidden}.lcs-chat-top{display:flex;align-items:center;gap:10px;padding:17px 20px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}.lcs-chat-top small{color:#91a9c8;flex:1}.lcs-chat-status{width:9px;height:9px;border-radius:50%;background:#3ee6a4;box-shadow:0 0 12px #3ee6a4}.lcs-chat-top button,.lcs-chat-suggestions button{border:1px solid rgba(132,190,255,.28);background:rgba(255,255,255,.06);color:#cfe5ff;border-radius:20px;padding:8px 12px;cursor:pointer}.lcs-chat-messages{height:390px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:13px}.lcs-msg{max-width:88%;padding:13px 16px;border-radius:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.lcs-msg.assistant{align-self:flex-start;background:rgba(58,119,190,.18);border:1px solid rgba(120,184,255,.17);color:#edf6ff}.lcs-msg.user{align-self:flex-end;background:linear-gradient(135deg,#087fc6,#4659c8);color:white}.lcs-chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 14px}.lcs-chat-suggestions button{font-size:12px}.lcs-chat-form{display:flex;gap:10px;padding:15px 18px;background:rgba(0,0,0,.16);border-top:1px solid rgba(255,255,255,.08)}.lcs-chat-form textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;border-radius:13px;border:1px solid rgba(146,191,255,.28);background:#0a1830;color:white;padding:13px;font:inherit;outline:none}.lcs-chat-form textarea:focus{border-color:#45bfff}.lcs-chat-form button{border:0;border-radius:13px;padding:0 22px;background:linear-gradient(135deg,#0c9ee8,#6158df);color:white;font-weight:800;cursor:pointer}.lcs-chat-form button:disabled{opacity:.55;cursor:wait}.lcs-chat-note{font-size:11px;color:#91a7c5;padding:0 20px 17px;line-height:1.6;margin:0}@media(max-width:600px){.lcs-chat-top{flex-wrap:wrap}.lcs-chat-top small{order:3;flex-basis:100%}.lcs-chat-messages{height:55vh;padding:14px}.lcs-msg{max-width:95%}.lcs-chat-form{padding:12px}.lcs-chat-form button{padding:0 15px}}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ Lá Chắn <span>Số</span></div>
+
+    <nav>
+        <a onclick="showPage('home')">Trang chủ</a>
+        <a onclick="showPage('guide')">Cẩm nang an toàn số</a>
+        <a onclick="showPage('cases')">Hồ sơ lừa đảo</a>
+        <a onclick="showPage('report')">Gửi tố giác</a>
+        <a onclick="showPage('chatbot')">Chatbot AI</a>
+    </nav>
+</header>
+
+<div id="home" class="page active home-landing">
+  <main class="landing-shell">
+    <div class="landing-orbit orbit-one"></div>
+    <div class="landing-orbit orbit-two"></div>
+    <div class="landing-glow glow-blue"></div>
+    <div class="landing-glow glow-violet"></div>
+    <div class="landing-grid"></div>
+    <div class="landing-content">
+      <section class="landing-copy">
+        <div class="landing-kicker"><span class="online-dot"></span> LÁ CHẮN SỐ · DIGITAL SAFETY</div>
+        <h1>Bảo vệ bạn<br>trong thế giới<br><span>số.</span></h1>
+        <p>Một không gian tương tác giúp bạn nhận diện lừa đảo, bảo vệ dữ liệu cá nhân và chủ động xử lý rủi ro trên Internet.</p>
+        <div class="landing-actions">
+          <button class="landing-primary" onclick="showPage('guide')">Khám phá cẩm nang <span>→</span></button>
+          <button class="landing-secondary" onclick="showPage('cases')">Xem hồ sơ lừa đảo</button>
+        </div>
+        <div class="landing-hint"><span class="mouse-icon"><i></i></span> LƯỚT / CHỌN MENU / KHÁM PHÁ</div>
+      </section>
+      <aside class="journey-card">
+        <div class="journey-top"><span>LÁ CHẮN SỐ</span><span class="journey-online"><i></i> ONLINE</span></div>
+        <h2>Bắt đầu hành trình</h2>
+        <p class="journey-desc">Chạm vào một mục để đi thẳng đến khu vực bạn muốn khám phá.</p>
+        <div class="journey-menu">
+          <button class="journey-item active" onclick="showPage('home')"><span class="journey-icon">⌂</span><span><b>Trang chủ</b><small>Tổng quan về Lá Chắn Số</small></span><em>→</em></button>
+          <button class="journey-item" onclick="showPage('guide')"><span class="journey-icon">▤</span><span><b>Cẩm nang an toàn</b><small>Học · lướt · lật trang</small></span><em>→</em></button>
+          <button class="journey-item" onclick="showPage('cases')"><span class="journey-icon">⌕</span><span><b>Hồ sơ lừa đảo</b><small>Khám phá các thủ đoạn</small></span><em>→</em></button>
+          <button class="journey-item" onclick="showPage('report')"><span class="journey-icon">⚑</span><span><b>Gửi tố giác</b><small>Hệ thống hóa thông tin</small></span><em>→</em></button>
+          <button class="journey-item" onclick="showPage('chatbot')"><span class="journey-icon">▣</span><span><b>Chatbot AI</b><small>Hỏi đáp về an toàn số</small></span><em>→</em></button>
+        </div>
+        <div class="journey-shield" aria-hidden="true"><span>🛡️</span></div>
+      </aside>
+    </div>
+    <div class="landing-footer">© LÁ CHẮN SỐ · AN TOÀN KHÔNG GIAN MẠNG</div>
+  </main>
+  <section class="home-more">
+    <span class="book-label">ĐỒNG HÀNH CÙNG BẠN</span>
+    <h2>Chủ động an toàn trong thế giới số</h2>
+    <p>Trang bị kiến thức, nhận diện nguy cơ và biết cách xử lý khi gặp dấu hiệu lừa đảo trực tuyến.</p>
+    <div class="cards">
+      <div class="card"><h3>📘 Cẩm nang an toàn</h3><p>Trang bị kiến thức và kỹ năng nhận diện các nguy cơ trên mạng.</p></div>
+      <div class="card"><h3>🔎 Hồ sơ lừa đảo</h3><p>Tìm hiểu những thủ đoạn lừa đảo trực tuyến phổ biến.</p></div>
+      <div class="card"><h3>🤖 Chatbot AI</h3><p>Trợ lý hỗ trợ giải đáp thắc mắc về an toàn trên không gian mạng.</p></div>
+    </div>
+  </section>
+</div>
+
+
+<div id="guide" class="page">
+  <div class="guide-intro">
+    <span class="book-label">✦ THƯ VIỆN SỐ · FLIPBOOK TƯƠNG TÁC</span>
+    <h2>📘 Cẩm nang an toàn không gian mạng</h2>
+    <p>Hệ thống kiến thức và kỹ năng giúp người dùng nhận diện nguy cơ, bảo vệ dữ liệu cá nhân, giữ an toàn tài khoản và ứng phó khi gặp dấu hiệu lừa đảo trực tuyến.</p>
+  </div>
+  <div class="book-layout">
+    <aside class="book-sidebar">
+      <h3>📖 MỤC LỤC</h3><p style="font-size:12px;line-height:1.6;color:#77889d;margin-bottom:12px">Chọn chương hoặc dùng nút lật trang để đọc như một cuốn sách.</p>
+      <div id="chapterMenu" class="book-sidebar-list"></div>
+    </aside>
+    <main class="book-page">
+      <div class="book-spread">
+        <aside class="book-left-leaf">
+          <div class="leaf-brand">LÁ CHẮN SỐ <span>✦</span></div>
+          <div class="leaf-emblem">🛡️</div>
+          <p class="leaf-kicker">CẨM NANG KỸ NĂNG SỐ</p>
+          <h3>Hiểu để<br><em>không bị lừa.</em></h3>
+          <p class="leaf-quote">“Trong thế giới số, một phút kiểm chứng có thể bảo vệ cả tài khoản, dữ liệu và tài sản của bạn.”</p>
+          <div class="leaf-rule"></div>
+          <div class="leaf-current"><small>BẠN ĐANG ĐỌC</small><strong id="leftChapterTitle">CHƯƠNG 01</strong><span id="leftChapterSubtitle">Nhận diện và chủ động bảo vệ</span></div>
+          <div class="leaf-bottom"><span>ẤN PHẨM GIÁO DỤC SỐ</span><span id="leftLeafNumber">01</span></div>
+        </aside>
+        <section class="book-right-leaf">
+          <div class="book-topline"><span>✦ THƯ VIỆN SỐ · LÁ CHẮN SỐ</span><span id="bookPageNumber" class="book-page-number">01 / 10</span></div>
+          <div class="book-progress"><span id="bookProgress" style="width:10%"></span></div>
+          <div id="chapterNumber" class="book-label">CHƯƠNG 01 / 10</div>
+          <div id="chapterContent"></div>
+          <div class="book-page-foot"><span>LÁ CHẮN SỐ · AN TOÀN KHÔNG GIAN MẠNG</span><span id="bookFooterNumber">01</span></div>
+        </section>
+      </div>
+      <div class="book-controls no-print">
+        <button id="prevChapter" onclick="changeChapter(-1)">← Trang trước</button>
+        <span class="book-hint">Dùng phím ← → để lật trang</span>
+        <button id="nextChapter" onclick="changeChapter(1)">Trang tiếp theo →</button>
+      </div>
+      <div class="book-actions no-print">
+        <button class="primary" onclick="printBook()">In / lưu cẩm nang PDF</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<div id="cases" class="page">
+  <main class="news-wrap">
+    <div class="news-masthead">
+      <div class="news-eyebrow">LÁ CHẮN SỐ · HỒ SƠ ĐIỀU TRA</div>
+      <h1>Hồ sơ lừa đảo trên không gian mạng</h1>
+      <p>Những vụ việc đã được cơ quan chức năng thông tin công khai – ghi nhận phương thức hoạt động, diễn biến điều tra và bài học cảnh giác.</p>
+    </div>
+    <div class="news-disclaimer"><b>Lưu ý pháp lý:</b> Nội dung được tổng hợp từ nguồn công khai tại thời điểm đăng tải. Tình trạng tố tụng có thể thay đổi; người bị bắt, bị tạm giữ hoặc bị khởi tố không đồng nghĩa đã bị kết án. Hình ảnh được dẫn từ cơ quan chức năng và chú thích theo nguồn công bố.</div>
+    <div id="newsFeature" class="news-feature"></div>
+    <div class="news-section-heading">
+      <h2>Hồ sơ vụ việc</h2><span id="newsCount">Đang tải hồ sơ…</span>
+    </div>
+    <div class="news-tools">
+      <input id="caseSearch" type="search" placeholder="🔎 Tìm vụ án, địa phương hoặc thủ đoạn…" oninput="renderCases()">
+      <select id="caseFilter" onchange="renderCases()">
+        <option value="all">Tất cả vụ việc</option>
+        <option value="romance">Lừa đảo tình cảm</option>
+        <option value="investment">Đầu tư, nhiệm vụ online</option>
+        <option value="impersonation">Giả danh, giả mạo</option>
+        <option value="livestream">Livestream bán hàng</option>
+        <option value="auction">Giả danh đấu giá</option>
+      </select>
+    </div>
+    <div id="caseGrid" class="news-grid"></div>
+    <div class="news-disclaimer">Mỗi hồ sơ có đường dẫn đến bài viết gốc. Khi sử dụng cho mục đích học tập, nghiên cứu hoặc tuyên truyền, hãy trích dẫn cơ quan phát hành và ngày đăng của nguồn.</div>
+
+    <div class="news-section-heading alert-library-heading">
+      <h2>Thư viện thủ đoạn lừa đảo</h2><span id="alertCount">Đang tải cảnh báo…</span>
+    </div>
+    <p class="alert-library-intro">Các mục dưới đây là <b>chuyên đề cảnh báo thủ đoạn</b> được tổng hợp từ thông tin của cơ quan chức năng. Đây không phải hồ sơ của một vụ án riêng lẻ; vì vậy không gắn số người bị hại, số tiền chiếm đoạt hay ảnh hiện trường nếu nguồn không công bố cho từng trường hợp.</p>
+    <div id="alertLibrary" class="alert-library-grid"></div>
+    <div class="news-disclaimer">Khi có vụ việc cụ thể được cơ quan chức năng công bố, nội dung sẽ được biên tập thành hồ sơ riêng với thời gian, địa bàn, diễn biến, kết quả xử lý, ảnh tư liệu và đường dẫn nguồn tương ứng.</div>
+  </main>
+</div>
+<div id="newsModal" class="news-modal" onclick="if(event.target===this)closeNews()">
+  <article class="news-modal-inner">
+    <button class="news-close" onclick="closeNews()" aria-label="Đóng">×</button>
+    <div id="newsArticle"></div>
+  </article>
+</div>
+
+<style>
+#chatbot .ai-shell {
+    max-width: 1000px;
+    margin: 25px auto;
+    background: #fff;
+    border: 1px solid #dce6f2;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(15, 45, 85, .09);
+}
+#chatbot .ai-header {
+    background: linear-gradient(120deg,#102b50,#1765a5);
+    color: white;
+    padding: 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+#chatbot .ai-header h2 { margin: 0 0 6px; }
+#chatbot .ai-header p { margin: 0; opacity: .85; }
+#chatbot .ai-new {
+    background: white;
+    color: #174b7c;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+#chatbot .ai-status {
+    padding: 12px 22px;
+    background: #f2f7fc;
+    color: #28734d;
+    font-size: 13px;
+}
+#chatbot .ai-messages {
+    height: 480px;
+    overflow-y: auto;
+    padding: 24px;
+    background: #f8fafd;
+}
+#chatbot .ai-welcome {
+    text-align: center;
+    padding: 65px 15px;
+    color: #52677f;
+}
+#chatbot .ai-welcome .ai-logo { font-size: 45px; }
+#chatbot .ai-welcome h3 { color: #173c65; }
+#chatbot .ai-message {
+    display: flex;
+    margin: 18px 0;
+    gap: 10px;
+    align-items: flex-start;
+}
+#chatbot .ai-message.user { justify-content: flex-end; }
+#chatbot .ai-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #dcecff;
+}
+#chatbot .ai-message.user .ai-avatar {
+    order: 2;
+    background: #d9e8f8;
+}
+#chatbot .ai-bubble {
+    max-width: 78%;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: white;
+    border: 1px solid #e1e9f1;
+    color: #24364b;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+#chatbot .ai-message.user .ai-bubble {
+    background: #1765a5;
+    color: white;
+    border: 0;
+    border-radius: 15px 15px 3px 15px;
+}
+#chatbot .ai-message.assistant .ai-bubble {
+    border-radius: 3px 15px 15px 15px;
+}
+#chatbot .ai-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+}
+#chatbot .ai-copy {
+    border: 0;
+    background: transparent;
+    color: #58718c;
+    cursor: pointer;
+    font-size: 12px;
+}
+#chatbot .ai-input-area {
+    padding: 17px;
+    border-top: 1px solid #e3eaf2;
+    background: white;
+}
+#chatbot .ai-input-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    background: #f5f8fc;
+    border: 1px solid #d8e3ef;
+    border-radius: 15px;
+    padding: 10px;
+}
+#chatbot #question {
+    flex: 1;
+    width: 100%;
+    min-height: 48px;
+    max-height: 140px;
+    resize: vertical;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 10px;
+    font: inherit;
+}
+#chatbot .ai-send {
+    border: 0;
+    border-radius: 11px;
+    background: #1765a5;
+    color: white;
+    padding: 13px 19px;
+    cursor: pointer;
+    font-weight: 600;
+}
+#chatbot .ai-send:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+#chatbot .ai-hint {
+    font-size: 12px;
+    color: #8291a3;
+    text-align: center;
+    margin: 10px 0 0;
+}
+#chatbot .ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+}
+#chatbot .ai-suggestions button {
+    border: 1px solid #d5e2f0;
+    background: white;
+    border-radius: 20px;
+    padding: 9px 13px;
+    color: #24547f;
+    cursor: pointer;
+}
+@media(max-width:600px) {
+    #chatbot .ai-messages { height: 55vh; padding: 14px; }
+    #chatbot .ai-bubble { max-width: 88%; }
+    #chatbot .ai-header { align-items: flex-start; }
+}
+</style>
+
+
+
+
+<style>
+#report{padding:38px 5% 70px;color:#193653}
+#report .report-wrap{max-width:1050px;margin:auto}
+#report .report-hero{background:linear-gradient(125deg,#071b3a,#0756a5);color:#fff;padding:34px;border-radius:18px;margin-bottom:24px}
+#report .report-hero h1{font-size:30px;margin:8px 0 10px}
+#report .report-hero p{line-height:1.75;color:#dceaff;max-width:850px}
+#report .report-notice{background:#fff7e8;border:1px solid #f2d39a;border-left:5px solid #e5a12c;padding:15px 18px;border-radius:12px;line-height:1.65;margin:18px 0}
+#report .report-panel{background:#fff;border:1px solid #dce6f2;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(20,55,90,.06);margin:18px 0}
+#report .report-mode{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+#report button,#report .report-link{font:inherit}
+#report .mode-btn,#report .step-btn,#report .action-btn{border:1px solid #cbd9e9;border-radius:9px;padding:11px 16px;background:#f4f8fd;color:#174a7c;cursor:pointer;font-weight:600}
+#report .mode-btn.active,#report .step-btn.active{background:#0756a5;color:white;border-color:#0756a5}
+#report .report-step{display:none}
+#report .report-step.active{display:block}
+#report .report-step h3{color:#0756a5;margin-bottom:8px}
+#report .report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#report .field{margin:10px 0}
+#report .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#294968}
+#report .field input,#report .field select,#report .field textarea{width:100%;padding:12px;border:1px solid #cbd8e7;border-radius:9px;background:#fff;font:inherit;color:#18334f;margin:0}
+#report .field textarea{min-height:125px;resize:vertical;line-height:1.6}
+#report .field small{display:block;color:#71839a;margin-top:5px;line-height:1.5}
+#report .step-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+#report .action-btn.primary{background:#0877c9;color:white;border-color:#0877c9}
+#report .action-btn.dark{background:#09294b;color:white;border-color:#09294b}
+#report .report-progress{height:7px;background:#e7eef7;border-radius:20px;overflow:hidden;margin:14px 0 20px}
+#report .report-progress span{display:block;height:100%;width:25%;background:#168ee8;transition:width .2s}
+#report .report-links a{color:#0756a5;font-weight:600;word-break:break-word}
+#report .report-check{display:flex;align-items:flex-start;gap:9px;line-height:1.6;margin:16px 0;font-size:13px}
+#report .report-check input{width:auto;margin-top:4px}
+#report .report-success{display:none;background:#edf8f1;border:1px solid #b9e2c7;padding:14px;border-radius:10px;line-height:1.6;margin-top:15px}
+@media(max-width:650px){#report{padding:22px 12px 45px}#report .report-hero{padding:24px}#report .report-hero h1{font-size:24px}#report .report-panel{padding:17px}#report .report-grid{grid-template-columns:1fr}#report .step-nav{flex-wrap:wrap}}
+</style>
+<div id="report" class="page">
+ <div class="report-wrap">
+  <div class="report-hero">
+   <div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#8fd0ff">LÁ CHẮN SỐ · HỖ TRỢ CỘNG ĐỒNG</div>
+   <h1>⚖️ TRUNG TÂM GỬI TỐ GIÁC</h1>
+   <p>Nơi hỗ trợ bạn hệ thống hóa thông tin về hành vi có dấu hiệu lừa đảo trên không gian mạng, chuẩn bị tài liệu và tiếp cận kênh tiếp nhận chính thức.</p>
+  </div>
+  <div class="report-notice"><b>Quan trọng:</b> Đây là công cụ hỗ trợ soạn thông tin, không phải cổng tiếp nhận của Bộ Công an. Website không tự gửi hồ sơ, không xác nhận cơ quan chức năng đã nhận tin. Nếu đang gặp nguy hiểm hoặc cần ngăn chặn giao dịch khẩn cấp, hãy liên hệ ngay ngân hàng và Công an nơi gần nhất.</div>
+  <div class="report-panel">
+   <h2 style="font-size:22px;color:#0756a5">Chọn cách gửi thông tin</h2>
+   <div class="report-mode">
+    <button type="button" class="mode-btn active" id="quickModeBtn" onclick="setReportMode('quick')">⚡ Gửi tố giác nhanh</button>
+    <button type="button" class="mode-btn" id="fullModeBtn" onclick="setReportMode('full')">📄 Lập hồ sơ đầy đủ</button>
+   </div>
+   <div id="quickReport">
+    <p style="color:#637991;line-height:1.6;margin-bottom:14px">Dành cho người muốn nhanh chóng soạn nội dung báo tin. Không cần khai báo thông tin cá nhân trên website.</p>
+    <div class="field"><label for="quickType">Dấu hiệu / hình thức lừa đảo *</label><select id="quickType"><option value="">-- Chọn hình thức --</option><option>Lừa đảo đầu tư, nhiệm vụ online</option><option>Giả danh cơ quan nhà nước / công an / ngân hàng</option><option>Lừa đảo tình cảm</option><option>Chiếm đoạt tài khoản mạng xã hội</option><option>Giả mạo mua bán, tuyển dụng</option><option>Lừa đảo qua cuộc gọi, tin nhắn, đường link</option><option>Khác / chưa xác định</option></select></div>
+    <div class="field"><label for="quickStory">Tóm tắt sự việc *</label><textarea id="quickStory" placeholder="Nêu điều đã xảy ra, thời gian, cách thức liên hệ và thiệt hại (nếu có)..."></textarea></div>
+    <div class="field"><label for="quickContact">Thông tin liên hệ (không bắt buộc)</label><input id="quickContact" placeholder="Số điện thoại hoặc email để cơ quan chức năng liên hệ"></div>
+    <label class="report-check"><input type="checkbox" id="quickConfirm"> Tôi xác nhận nội dung cung cấp là trung thực theo hiểu biết của mình và đồng ý tự kiểm tra trước khi gửi.</label>
+    <button class="action-btn primary" type="button" onclick="sendQuickReport()">Soạn email tố giác →</button>
+   </div>
+   <div id="fullReport" style="display:none">
+    <p style="color:#637991;line-height:1.6">Điền lần lượt 4 bước. Thông tin chỉ được giữ trong trang đang mở; không tự động tải lên máy chủ Lá Chắn Số.</p>
+    <div class="report-progress"><span id="reportProgressBar"></span></div>
+    <div class="report-mode" style="margin-top:0">
+     <button type="button" class="step-btn active" data-step="0" onclick="goReportStep(0)">1. Sự việc</button>
+     <button type="button" class="step-btn" data-step="1" onclick="goReportStep(1)">2. Chứng cứ</button>
+     <button type="button" class="step-btn" data-step="2" onclick="goReportStep(2)">3. Người tố giác</button>
+     <button type="button" class="step-btn" data-step="3" onclick="goReportStep(3)">4. Hoàn tất</button>
+    </div>
+    <section class="report-step active" data-panel="0">
+     <h3>Bước 1 – Khai báo vụ việc</h3>
+     <div class="report-grid">
+      <div class="field"><label for="rType">Hình thức lừa đảo *</label><select id="rType"><option value="">-- Chọn hình thức --</option><option>Lừa đảo đầu tư, nhiệm vụ online</option><option>Giả danh cơ quan nhà nước / công an / ngân hàng</option><option>Lừa đảo tình cảm</option><option>Chiếm đoạt tài khoản mạng xã hội</option><option>Giả mạo mua bán, tuyển dụng</option><option>Lừa đảo qua cuộc gọi, tin nhắn, đường link</option><option>Livestream / thương mại điện tử</option><option>Khác / chưa xác định</option></select></div>
+      <div class="field"><label for="rDate">Thời gian xảy ra</label><input id="rDate" type="datetime-local"></div>
+      <div class="field"><label for="rPlatform">Nền tảng xảy ra</label><input id="rPlatform" placeholder="Facebook, Zalo, TikTok, website..."></div>
+      <div class="field"><label for="rLoss">Số tiền thiệt hại (VNĐ)</label><input id="rLoss" type="number" min="0" step="1000" placeholder="Nếu không có, để trống"></div>
+      <div class="field"><label for="rPhone">Số điện thoại / tài khoản liên quan</label><input id="rPhone" placeholder="Chỉ ghi thông tin bạn có căn cứ cung cấp"></div>
+      <div class="field"><label for="rUrl">Đường link / website liên quan</label><input id="rUrl" type="url" placeholder="https://..."></div>
+     </div>
+     <div class="field"><label for="rStory">Trình bày diễn biến sự việc *</label><textarea id="rStory" placeholder="Ai đã liên hệ với bạn? Họ nói gì, yêu cầu bạn làm gì? Diễn biến theo thứ tự thời gian? Bạn đã thực hiện những hành động nào?..."></textarea></div>
+    </section>
+    <section class="report-step" data-panel="1">
+     <h3>Bước 2 – Cung cấp chứng cứ</h3>
+     <div class="field"><label for="rEvidence">Chọn ảnh chụp màn hình, biên lai, ghi âm hoặc tài liệu liên quan</label><input id="rEvidence" type="file" multiple accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.txt"><small>Tệp được chọn chỉ nằm trong phiên trình duyệt này. Chúng không tự đính kèm vào email và không được tải lên website. Khi gửi email, bạn cần tự đính kèm lại các tệp gốc.</small></div>
+     <div id="evidenceList" style="font-size:13px;color:#637991;line-height:1.8">Chưa chọn tệp chứng cứ.</div>
+     <div class="field"><label for="rEvidenceNote">Mô tả chứng cứ (nếu cần)</label><textarea id="rEvidenceNote" placeholder="Ví dụ: Ảnh 1 là tin nhắn ngày..., ảnh 2 là biên lai chuyển khoản..."></textarea></div>
+     <div class="report-notice" style="margin-bottom:0">Không chỉnh sửa nội dung chứng cứ gốc. Nên giữ lại tin nhắn, đường link, mã giao dịch và thông tin tài khoản liên quan để cung cấp khi được yêu cầu.</div>
+    </section>
+    <section class="report-step" data-panel="2">
+     <h3>Bước 3 – Thông tin người tố giác</h3>
+     <div class="report-grid">
+      <div class="field"><label for="rName">Họ và tên *</label><input id="rName" autocomplete="name"></div>
+      <div class="field"><label for="rContact">Số điện thoại *</label><input id="rContact" autocomplete="tel" inputmode="tel"></div>
+      <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label for="rAddress">Địa chỉ liên hệ *</label><input id="rAddress" autocomplete="street-address" placeholder="Địa chỉ hiện tại hoặc địa chỉ thuận tiện liên hệ"></div>
+     </div>
+     <label class="report-check"><input type="checkbox" id="rSecret"> Tôi đề nghị cơ quan có thẩm quyền xem xét giữ bí mật thông tin người tố giác theo quy định pháp luật.</label>
+     <div class="report-notice">Chỉ cung cấp thông tin cần thiết, chính xác. Nếu bạn lo ngại về an toàn, có thể tìm hiểu lựa chọn gửi tin qua VNeID và yêu cầu bảo mật thông tin với cơ quan tiếp nhận.</div>
+    </section>
+    <section class="report-step" data-panel="3">
+     <h3>Bước 4 – Kiểm tra và xuất hồ sơ</h3>
+     <p style="line-height:1.7;margin:10px 0">Sau khi kiểm tra, bạn có thể in/lưu hồ sơ thành PDF. Trình duyệt sẽ mở cửa sổ in; chọn “Save as PDF / Lưu dưới dạng PDF”. Sau đó mở email đã soạn và tự đính kèm PDF cùng các chứng cứ gốc.</p>
+     <div class="report-notice"><b>Không có xác nhận gửi tự động:</b> Khi nhấn nút mở email, Lá Chắn Số chỉ chuyển nội dung sang ứng dụng email trên thiết bị. Bạn vẫn phải kiểm tra địa chỉ nhận, đính kèm tài liệu và tự nhấn Gửi.</div>
+     <label class="report-check"><input type="checkbox" id="rConfirm"> Tôi xác nhận thông tin đã khai là trung thực theo hiểu biết của mình, đã kiểm tra nội dung và đồng ý tự gửi đến cơ quan tiếp nhận.</label>
+     <div class="step-nav" style="justify-content:flex-start;flex-wrap:wrap">
+      <button type="button" class="action-btn dark" onclick="printComplaint()">🖨️ Xuất / lưu hồ sơ PDF</button>
+      <button type="button" class="action-btn primary" onclick="sendFullReport()">✉️ Mở email gửi tố giác</button>
+     </div>
+     <div id="reportSuccess" class="report-success"></div>
+    </section>
+    <div class="step-nav">
+     <button type="button" class="action-btn" id="reportPrev" onclick="moveReportStep(-1)" disabled>← Quay lại</button>
+     <button type="button" class="action-btn primary" id="reportNext" onclick="moveReportStep(1)">Tiếp theo →</button>
+    </div>
+   </div>
+  </div>
+  <div class="report-panel report-links">
+   <h2 style="font-size:21px;color:#0756a5">Kênh tiếp nhận chính thức</h2>
+   <p style="line-height:1.7;margin:10px 0">Bộ Công an hướng dẫn có thể gửi tố giác qua cơ quan Công an có thẩm quyền hoặc qua email được công bố trong mục “Gửi nội dung tố giác về tội phạm”.</p>
+   <p style="margin:12px 0"><b>Email được nêu trong hướng dẫn của Bộ Công an:</b><br><a href="mailto:tiepnhantogiactoipham@mps.gov.vn">tiepnhantogiactoipham@mps.gov.vn</a></p>
+   <p style="margin:12px 0"><b>Trang hướng dẫn:</b><br><a href="https://mps.gov.vn/chinh-sach-phap-luat/chi-tiet-cau-hoi/40c0ef98-8cf0-445b-8586-68732b6540c9" target="_blank" rel="noopener">Bộ Công an – Hướng dẫn gửi đơn tố giác tội phạm công nghệ cao</a></p>
+   <p style="margin:12px 0"><b>Hướng dẫn tố giác qua các hình thức khác:</b><br><a href="https://www.mps.gov.vn/bai-viet/huong-dan-to-giac-bao-tin-ve-toi-pham-kien-nghi-khoi-to-d139-t35195" target="_blank" rel="noopener">Cổng thông tin Bộ Công an – Hướng dẫn tố giác, báo tin về tội phạm</a></p>
+   <p style="margin:12px 0"><b>Ứng dụng VNeID:</b> Người dùng có thể tìm mục “Dịch vụ khác” → “Kiến nghị, phản ánh về ANTT” → “Tạo mới yêu cầu” theo hướng dẫn của Bộ Công an. <a href="https://www.mps.gov.vn/bai-viet/hieu-qua-cua-viec-to-giac-toi-pham-thong-qua-ung-dung-vneid-d22-t36752" target="_blank" rel="noopener">Xem hướng dẫn</a>.</p>
+  </div>
+ </div>
+</div>
+
+<div id="chatbot" class="page">
+  <section class="lcs-chat-wrap">
+    <div class="lcs-chat-heading"><span class="lcs-chat-kicker">LÁ CHẮN SỐ · TRỢ LÝ AN TOÀN SỐ</span><h1>Trò chuyện cùng Lá Chắn AI</h1><p>Hỏi về dấu hiệu lừa đảo, bảo vệ tài khoản và cách xử lý tình huống đáng ngờ.</p></div>
+    <div class="lcs-chat-card">
+      <div class="lcs-chat-top"><span class="lcs-chat-status"></span><b>Lá Chắn AI</b><small>Trợ lý hỗ trợ nhận diện rủi ro trực tuyến</small><button type="button" id="lcsClearChat">Xóa hội thoại</button></div>
+      <div id="lcsMessages" class="lcs-chat-messages"><div class="lcs-msg assistant">Xin chào! Mình là Lá Chắn AI. Bạn có thể kể tình huống hoặc gửi nội dung đáng ngờ (nhớ che thông tin cá nhân, mã OTP và số tài khoản) để mình hỗ trợ nhận diện dấu hiệu rủi ro.</div></div>
+      <div class="lcs-chat-suggestions"><button type="button" data-q="Làm sao nhận biết cuộc gọi giả danh công an?">Cuộc gọi giả danh công an</button><button type="button" data-q="Tôi lỡ bấm vào đường link lạ, cần làm gì?">Lỡ bấm link lạ</button><button type="button" data-q="Dấu hiệu nhận biết website tuyển dụng lừa đảo là gì?">Tuyển dụng lừa đảo</button></div>
+      <form id="lcsChatForm" class="lcs-chat-form"><textarea id="lcsQuestion" rows="2" maxlength="4000" placeholder="Nhập câu hỏi của bạn..." required></textarea><button id="lcsSend" type="submit">Gửi ↑</button></form>
+      <p class="lcs-chat-note">Không gửi mật khẩu, mã OTP, thông tin thẻ hoặc dữ liệu cá nhân nhạy cảm. AI có thể sai; khi có nguy cơ mất tiền, hãy liên hệ ngân hàng và cơ quan chức năng ngay.</p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+// Chatbot Lá Chắn Số: gọi Netlify Function, không để lộ API key trong trình duyệt.
+const lcsChatHistory = [];
+const lcsMessages = document.getElementById("lcsMessages");
+const lcsForm = document.getElementById("lcsChatForm");
+const lcsQuestion = document.getElementById("lcsQuestion");
+const lcsSend = document.getElementById("lcsSend");
+function lcsAddMessage(role, text) {
+  const el = document.createElement("div");
+  el.className = "lcs-msg " + role;
+  el.textContent = text;
+  lcsMessages.appendChild(el);
+  lcsMessages.scrollTop = lcsMessages.scrollHeight;
+  return el;
+}
+document.querySelectorAll(".lcs-chat-suggestions [data-q]").forEach(btn => btn.addEventListener("click", () => { lcsQuestion.value = btn.dataset.q; lcsQuestion.focus(); }));
+document.getElementById("lcsClearChat").addEventListener("click", () => { lcsChatHistory.length = 0; lcsMessages.innerHTML = ""; lcsAddMessage("assistant", "Mình đã xóa nội dung hội thoại trên trang này. Bạn muốn tìm hiểu điều gì?"); });
+lcsForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const question = lcsQuestion.value.trim();
+  if (!question || lcsSend.disabled) return;
+  lcsAddMessage("user", question);
+  lcsChatHistory.push({ role: "user", content: question });
+  lcsQuestion.value = ""; lcsSend.disabled = true; lcsSend.textContent = "Đang gửi...";
+  const pending = lcsAddMessage("assistant", "Lá Chắn AI đang suy nghĩ...");
+  try {
+    const response = await fetch("/.netlify/functions/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: lcsChatHistory.slice(-12) }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Không thể kết nối lúc này.");
+    const answer = data.reply || "Mình chưa nhận được câu trả lời. Bạn thử lại nhé.";
+    pending.textContent = answer; lcsChatHistory.push({ role: "assistant", content: answer });
+  } catch (error) {
+    pending.textContent = "Chưa kết nối được với trợ lý AI. Bạn kiểm tra lại cấu hình triển khai hoặc thử lại sau nhé.";
+    console.error(error);
+  } finally { lcsSend.disabled = false; lcsSend.textContent = "Gửi ↑"; lcsQuestion.focus(); lcsMessages.scrollTop = lcsMessages.scrollHeight; }
+});
+
+/* =====================================
+   DỮ LIỆU CẨM NANG AN TOÀN SỐ
+===================================== */
+
+const chapters = [
+{
+title:"Tổng quan về an toàn không gian mạng",
+subtitle:"Hiểu môi trường số để chủ động bảo vệ bản thân",
+sections:[
+["1. Không gian mạng là gì?","Không gian mạng là môi trường kết nối các hệ thống thông tin, thiết bị, nền tảng và người dùng thông qua Internet. Đây là nơi chúng ta học tập, làm việc, giao tiếp, mua sắm và thực hiện các giao dịch."],
+["2. An toàn không gian mạng có ý nghĩa gì?","An toàn không gian mạng không chỉ là bảo vệ máy tính khỏi virus. Đó còn là bảo vệ danh tính, dữ liệu cá nhân, tài khoản, tài sản và sự an toàn tinh thần của mỗi người khi tham gia môi trường trực tuyến."],
+["3. Những nguy cơ phổ biến","Các nguy cơ thường gặp gồm đánh cắp tài khoản, giả mạo danh tính, lừa đảo chuyển tiền, phát tán mã độc, thu thập dữ liệu trái phép, tin giả và thao túng tâm lý qua mạng xã hội."],
+["4. Vì sao người trẻ dễ trở thành mục tiêu?","Học sinh, sinh viên thường sử dụng mạng xã hội, mua sắm và giao dịch trực tuyến với tần suất cao. Kẻ gian có thể khai thác tâm lý sợ hãi, tò mò, ham lợi nhuận, mong muốn tìm việc hoặc nhu cầu được giúp đỡ."]
+],
+note:"An toàn số không bắt đầu từ những công nghệ phức tạp. Nó bắt đầu từ thói quen dừng lại, kiểm tra và suy nghĩ trước khi nhấp chuột."
+},
+{
+title:"Nhận diện tâm lý và thủ đoạn thao túng",
+subtitle:"Hiểu cách kẻ gian tác động đến quyết định của bạn",
+sections:[
+["1. Tạo cảm giác khẩn cấp","Kẻ gian thường nói tài khoản sắp bị khóa, người thân đang gặp nạn hoặc bạn phải chuyển tiền ngay. Mục đích là khiến nạn nhân không có thời gian kiểm tra thông tin."],
+["2. Đánh vào nỗi sợ","Các cuộc gọi giả danh công an, viện kiểm sát hoặc ngân hàng có thể sử dụng lời đe dọa, cáo buộc vi phạm pháp luật để làm nạn nhân hoảng loạn và làm theo chỉ dẫn."],
+["3. Đánh vào lòng tham","Lời mời đầu tư lợi nhuận cao, nhận quà miễn phí, việc nhẹ lương cao hoặc hoàn tiền bất thường thường được dùng để dụ người dùng cung cấp dữ liệu hoặc chuyển tiền."],
+["4. Cô lập nạn nhân","Đối tượng có thể yêu cầu giữ bí mật, không kể với gia đình, không liên hệ nhà trường hoặc không hỏi ý kiến người khác. Đây là dấu hiệu nguy hiểm."],
+["5. Quy tắc tự bảo vệ","Khi bị thúc ép, hãy dừng cuộc gọi, không thao tác theo hướng dẫn, tìm một người đáng tin cậy và xác minh thông tin qua kênh chính thức."]
+],
+warning:"Không có lý do hợp pháp nào buộc bạn phải giữ bí mật với gia đình và chuyển tiền cho người lạ để chứng minh mình vô tội."
+},
+{
+title:"Bảo vệ thông tin cá nhân và dữ liệu số",
+subtitle:"Dữ liệu cá nhân là tài sản cần được bảo vệ",
+sections:[
+["1. Những thông tin cần bảo mật","Họ tên, ngày sinh, số điện thoại, địa chỉ, số căn cước, hình ảnh giấy tờ, thông tin tài khoản ngân hàng, lịch trình cá nhân và dữ liệu đăng nhập đều có thể bị khai thác."],
+["2. Hạn chế chia sẻ công khai","Không đăng ảnh căn cước, vé máy bay, thẻ sinh viên, hóa đơn hoặc giấy tờ chứa mã định danh lên mạng xã hội. Trước khi đăng ảnh, hãy kiểm tra xem có thông tin nhạy cảm ở hậu cảnh hay không."],
+["3. Cẩn trọng khi cấp quyền ứng dụng","Chỉ cấp quyền camera, micro, vị trí, danh bạ và tệp khi thật sự cần thiết. Xóa ứng dụng không còn sử dụng và rà soát quyền truy cập định kỳ."],
+["4. Bảo vệ dữ liệu trên thiết bị","Đặt khóa màn hình, bật tính năng tìm thiết bị, sao lưu dữ liệu quan trọng và cập nhật hệ điều hành."],
+["5. Khi dữ liệu có dấu hiệu bị lộ","Đổi mật khẩu liên quan, đăng xuất phiên đăng nhập lạ, bật xác thực nhiều lớp và liên hệ đơn vị cung cấp dịch vụ nếu tài khoản bị xâm nhập."]
+],
+note:"Hãy coi mọi thông tin cá nhân như chìa khóa của ngôi nhà số. Chỉ chia sẻ khi biết rõ người nhận và mục đích sử dụng."
+},
+{
+title:"Bảo vệ tài khoản, mật khẩu và mã OTP",
+subtitle:"Xây dựng lớp phòng vệ cho danh tính trực tuyến",
+sections:[
+["1. Tạo mật khẩu mạnh","Sử dụng mật khẩu dài, khó đoán, kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt. Tránh dùng ngày sinh, số điện thoại hoặc các chuỗi dễ đoán."],
+["2. Không dùng chung mật khẩu","Mỗi tài khoản quan trọng nên có mật khẩu riêng. Nếu một dịch vụ bị lộ dữ liệu, các tài khoản khác sẽ ít bị ảnh hưởng hơn."],
+["3. Bật xác thực hai yếu tố","Sử dụng xác thực hai yếu tố hoặc khóa bảo mật nếu dịch vụ hỗ trợ. Không chia sẻ mã xác thực cho bất kỳ ai."],
+["4. Nhận biết nguy cơ chiếm đoạt tài khoản","Cảnh giác với thông báo đăng nhập bất thường, mã OTP không do mình yêu cầu, email đặt lại mật khẩu và tin nhắn yêu cầu xác minh tài khoản."],
+["5. Nếu tài khoản bị chiếm quyền","Sử dụng thiết bị an toàn để đổi mật khẩu, thu hồi phiên đăng nhập, kiểm tra email/số điện thoại khôi phục và thông báo cho người thân tránh bị mạo danh."]
+],
+warning:"Mã OTP là lớp xác thực bảo vệ giao dịch hoặc tài khoản. Người khác có OTP có thể thực hiện hành động thay bạn."
+},
+{
+title:"Nhận diện website, đường link và ứng dụng giả mạo",
+subtitle:"Kiểm tra trước khi truy cập, đăng nhập hoặc tải xuống",
+sections:[
+["1. Kiểm tra tên miền","Đọc kỹ toàn bộ địa chỉ website. Kẻ gian có thể sử dụng tên miền gần giống thương hiệu thật, thêm ký tự hoặc thay đổi một vài chữ."],
+["2. Không tin vào hình thức giao diện","Website giả mạo có thể sao chép logo, màu sắc và giao diện của ngân hàng, cơ quan nhà nước hoặc trường học. Giao diện giống thật không chứng minh website là chính thức."],
+["3. Cẩn trọng với mã QR","Không quét mã QR không rõ nguồn gốc tại nơi công cộng hoặc trong tin nhắn bất thường. Sau khi quét, kiểm tra địa chỉ trước khi nhập thông tin."],
+["4. Chỉ tải ứng dụng từ nguồn tin cậy","Ưu tiên cửa hàng ứng dụng chính thức và website của nhà phát triển. Không cài tệp APK theo hướng dẫn của người gọi không rõ danh tính."],
+["5. Cách kiểm tra an toàn","Tự gõ địa chỉ website chính thức hoặc truy cập từ ứng dụng đã cài đặt. Không sử dụng đường link do người lạ gửi để đăng nhập tài khoản."]
+],
+note:"Biểu tượng ổ khóa HTTPS chỉ cho biết kết nối được mã hóa; nó không đảm bảo website đó là đáng tin cậy."
+},
+{
+title:"An toàn khi sử dụng mạng xã hội",
+subtitle:"Giao tiếp văn minh, bảo vệ danh tính và quyền riêng tư",
+sections:[
+["1. Kiểm soát quyền riêng tư","Rà soát ai có thể xem bài viết, danh sách bạn bè, số điện thoại, ngày sinh và thông tin cá nhân. Hạn chế công khai vị trí theo thời gian thực."],
+["2. Xác minh tài khoản trước khi chuyển tiền","Nếu người thân nhắn tin vay tiền, hãy gọi trực tiếp qua số điện thoại đã lưu hoặc hỏi một thông tin chỉ hai người biết."],
+["3. Cảnh giác với tài khoản giả","Tài khoản mới lập, ít tương tác, hình ảnh bất thường, cách nói chuyện khác lạ hoặc liên tục yêu cầu tiền là những dấu hiệu cần kiểm tra."],
+["4. Không chia sẻ mã xác minh","Không gửi mã đăng nhập, mã khôi phục hoặc đường link đặt lại mật khẩu cho người khác."],
+["5. Báo cáo và chặn tài khoản","Sử dụng tính năng báo cáo của nền tảng, lưu lại bằng chứng và cảnh báo người quen nếu tài khoản bị giả mạo."]
+],
+warning:"Một tài khoản có ảnh đại diện và tên người thân chưa chắc là tài khoản thật. Hãy xác minh bằng một kênh liên lạc khác."
+},
+{
+title:"An toàn trong ngân hàng số và giao dịch trực tuyến",
+subtitle:"Bảo vệ tiền và thông tin thanh toán",
+sections:[
+["1. Kiểm tra thông tin người nhận","Trước khi chuyển tiền, kiểm tra tên người nhận, số tài khoản, ngân hàng và nội dung giao dịch."],
+["2. Không chuyển tiền để nhận tiền","Cảnh giác với yêu cầu nộp phí, thuế, tiền xác minh hoặc tiền mở khóa để nhận thưởng, nhận quà hay hoàn tiền."],
+["3. Nhận biết biên lai giả","Không dựa vào ảnh chụp màn hình do người khác gửi. Hãy kiểm tra số dư và lịch sử giao dịch trực tiếp trên ứng dụng ngân hàng."],
+["4. Bảo vệ thiết bị giao dịch","Không đăng nhập ngân hàng trên thiết bị lạ, không chia sẻ màn hình và không cài ứng dụng điều khiển từ xa theo hướng dẫn của người gọi."],
+["5. Khi phát hiện giao dịch bất thường","Liên hệ ngay ngân hàng qua hotline hoặc ứng dụng chính thức để yêu cầu hỗ trợ khóa dịch vụ cần thiết, tra soát giao dịch và lưu mã tiếp nhận."]
+],
+note:"Không cung cấp mật khẩu, mã OTP, mã PIN hoặc thông tin bảo mật thẻ cho người tự xưng là nhân viên ngân hàng."
+},
+{
+title:"Nhận diện Deepfake và lừa đảo bằng AI",
+subtitle:"Công nghệ giả mạo có thể khiến mắt và tai bị đánh lừa",
+sections:[
+["1. Deepfake là gì?","Deepfake là kỹ thuật sử dụng AI để tạo hoặc chỉnh sửa hình ảnh, video hay âm thanh khiến một người có vẻ như đã nói hoặc thực hiện hành động mà họ không thực sự làm."],
+["2. Các kịch bản thường gặp","Kẻ gian có thể giả giọng người thân để vay tiền, tạo video giả danh lãnh đạo, giả cuộc gọi video hoặc dùng hình ảnh khuôn mặt để tạo lòng tin."],
+["3. Không chỉ dựa vào giọng nói và khuôn mặt","Hình ảnh, giọng nói hoặc video giống người quen không đủ để xác minh danh tính. Cần gọi lại qua số đã lưu hoặc xác minh bằng câu hỏi riêng."],
+["4. Dấu hiệu cần kiểm tra","Chú ý lời nói bất thường, yêu cầu chuyển tiền khẩn cấp, thông tin thiếu nhất quán và việc từ chối xác minh qua kênh khác."],
+["5. Bảo vệ dữ liệu sinh trắc học","Hạn chế đăng tải công khai video, hình ảnh giấy tờ và dữ liệu cá nhân không cần thiết. Cẩn trọng với ứng dụng yêu cầu ảnh khuôn mặt hoặc giọng nói."]
+],
+warning:"Đừng chuyển tiền chỉ vì nhận được cuộc gọi có hình ảnh hoặc giọng nói giống người thân."
+},
+{
+title:"Quy trình xử lý khi nghi ngờ hoặc đã bị lừa đảo",
+subtitle:"Bình tĩnh, ngừng giao dịch và hành động càng sớm càng tốt",
+sections:[
+["Bước 1. Dừng tương tác","Không tiếp tục làm theo hướng dẫn, không chuyển thêm tiền, không cung cấp OTP và không cài đặt thêm ứng dụng."],
+["Bước 2. Liên hệ ngân hàng","Nếu đã chuyển tiền hoặc lộ thông tin thanh toán, liên hệ ngân hàng ngay qua số hotline hoặc ứng dụng chính thức để yêu cầu hỗ trợ và tra soát."],
+["Bước 3. Bảo vệ tài khoản","Đổi mật khẩu từ thiết bị an toàn, thu hồi phiên đăng nhập lạ, khóa thẻ hoặc dịch vụ có nguy cơ và bật xác thực nhiều lớp."],
+["Bước 4. Lưu giữ bằng chứng","Giữ tin nhắn, số điện thoại, tài khoản nhận tiền, biên lai, đường link, email và thời điểm xảy ra sự việc. Không xóa dữ liệu liên quan."],
+["Bước 5. Trình báo","Đến cơ quan Công an gần nhất để trình báo, cung cấp bằng chứng và làm theo hướng dẫn. Nếu đang bị đe dọa hoặc cô lập ngoài đời thực, hãy tìm người tin cậy và gọi cơ quan chức năng ngay."],
+["Bước 6. Cảnh báo người khác","Thông báo cho người thân, bạn bè nếu tài khoản của bạn bị chiếm quyền để họ không tiếp tục chuyển tiền hoặc làm theo tin nhắn giả mạo."]
+],
+warning:"Đừng tin người hứa hẹn lấy lại tiền bị lừa bằng cách yêu cầu đóng phí trước. Đây có thể là một vòng lừa đảo tiếp theo."
+},
+{
+title:"Bộ quy tắc ứng xử và tự bảo vệ trên không gian mạng",
+subtitle:"Mười nguyên tắc hình thành thói quen an toàn số",
+sections:[
+["01. Nghĩ trước khi nhấp","Không truy cập liên kết lạ hoặc tệp đính kèm không rõ nguồn gốc."],
+["02. Kiểm tra trước khi tin","Đối chiếu thông tin với website, số điện thoại và kênh chính thức."],
+["03. Không tiết lộ OTP","Không cung cấp mã xác thực, mật khẩu hoặc mã PIN."],
+["04. Không chuyển tiền vì áp lực","Dừng lại khi có yêu cầu chuyển tiền khẩn cấp hoặc giữ bí mật."],
+["05. Bảo vệ dữ liệu cá nhân","Hạn chế công khai giấy tờ, địa chỉ và thông tin tài chính."],
+["06. Dùng mật khẩu riêng","Tạo mật khẩu mạnh và bật xác thực nhiều lớp."],
+["07. Cập nhật thiết bị","Cài bản cập nhật và phần mềm từ nguồn đáng tin cậy."],
+["08. Xác minh danh tính","Gọi lại bằng số đã lưu khi nhận yêu cầu tiền từ người quen."],
+["09. Lưu bằng chứng","Giữ lại dữ liệu khi phát hiện dấu hiệu lừa đảo."],
+["10. Chia sẻ có trách nhiệm","Không phát tán tin giả, nội dung chưa kiểm chứng hoặc dữ liệu riêng tư của người khác."]
+]
+}
+];
+
+const chapterExtras = [
+ {caseTitle:"TÌNH HUỐNG: “Cơ hội việc làm chỉ còn 5 suất”",caseText:"Một tài khoản đăng tuyển cộng tác viên nhập liệu, hứa trả hoa hồng cao. Sau vài nhiệm vụ nhỏ được trả tiền, bạn được yêu cầu nạp khoản lớn hơn để mở nhiệm vụ VIP rồi bị báo lỗi rút tiền.",actions:["Tìm tên đơn vị tuyển dụng trên website chính thức và kiểm tra thông tin pháp lý.","Không nộp phí để được nhận việc hoặc rút khoản thu nhập được hứa hẹn.","Trao đổi với người thân, cố vấn học tập hoặc nhà trường trước khi gửi giấy tờ cá nhân."],tip:"Việc làm thật cần mô tả công việc, đơn vị chịu trách nhiệm và thỏa thuận rõ ràng. Lợi nhuận cao, dễ dàng, phải nạp tiền liên tục là tổ hợp dấu hiệu đáng ngờ."},
+ {caseTitle:"BÀI TẬP NHẬN DIỆN: Vì sao bạn dễ làm theo?",caseText:"Tin nhắn viết: “Tài khoản của bạn sẽ bị khóa sau 10 phút. Bấm vào đây để xác minh ngay”. Hãy thử nhận diện ba yếu tố: đe dọa mất mát, thời hạn gấp và đường link do người gửi cung cấp.",actions:["Không bấm liên kết trong tin nhắn.","Tự mở ứng dụng hoặc website chính thức bằng địa chỉ đã biết.","Liên hệ bộ phận hỗ trợ qua kênh công bố công khai để xác minh."],tip:"Khi cảm xúc bị đẩy lên cao, khả năng cân nhắc thường giảm. Hãy chủ động tạo khoảng dừng trước mọi quyết định liên quan đến tiền và dữ liệu."},
+ {caseTitle:"CHECKLIST: Trước khi chia sẻ một thông tin",caseText:"Một bức ảnh tưởng như vô hại có thể để lộ thẻ sinh viên, mã QR, lịch học, vị trí hoặc giấy tờ ở phía sau. Dữ liệu rời rạc đôi khi được ghép lại để giả mạo danh tính.",actions:["Kiểm tra nền ảnh, mã QR, bảng tên, giấy tờ và thông tin định vị.","Ẩn số điện thoại, địa chỉ, mã định danh và thông tin tài chính.","Chỉ gửi bản sao giấy tờ khi cần thiết; cân nhắc đóng dấu mục đích sử dụng lên bản sao."],tip:"Hãy áp dụng nguyên tắc tối thiểu hóa dữ liệu: chỉ cung cấp đúng thông tin cần thiết, cho đúng bên nhận, trong đúng mục đích."},
+ {caseTitle:"THỰC HÀNH: Tạo mật khẩu khó đoán",caseText:"Tránh các mật khẩu phổ biến như 123456, ngày sinh, tên trường hoặc một mật khẩu dùng cho mọi tài khoản. Một cụm mật khẩu dài, riêng biệt và dễ nhớ với bạn thường tốt hơn một chuỗi ngắn dễ đoán.",actions:["Dùng mật khẩu riêng cho email, ngân hàng và mạng xã hội.","Ưu tiên trình quản lý mật khẩu đáng tin cậy để tạo và lưu mật khẩu mạnh.","Bật xác thực đa yếu tố; ưu tiên ứng dụng xác thực hoặc khóa bảo mật nếu có.","Lưu mã dự phòng ở nơi an toàn, không gửi qua tin nhắn cho người khác."],tip:"Email thường là chìa khóa khôi phục nhiều tài khoản khác. Hãy bảo vệ email chính ở mức cao nhất."},
+ {caseTitle:"BÀI KIỂM TRA 5 GIÂY: Đường link có đáng tin?",caseText:"Một đường dẫn có thể dùng tên thương hiệu quen thuộc nhưng thêm dấu gạch, ký tự lạ hoặc tên miền phụ đánh lừa người đọc. Đừng chỉ nhìn logo hay dòng chữ hiển thị trong tin nhắn.",actions:["Đọc từ phải sang trái để xác định tên miền chính trước phần đường dẫn.","Kiểm tra từng ký tự, dấu gạch nối và phần mở rộng tên miền.","Không đăng nhập sau khi mở link từ tin nhắn bất ngờ; tự tìm website chính thức.","Không cài tệp APK hoặc phần mềm điều khiển từ xa theo yêu cầu của người lạ."],tip:"HTTPS không đồng nghĩa với uy tín. Website lừa đảo cũng có thể sử dụng kết nối HTTPS."},
+ {caseTitle:"TÌNH HUỐNG: Người quen nhắn vay tiền",caseText:"Bạn nhận tin nhắn từ tài khoản của bạn thân: “Chuyển mình 2 triệu gấp, lát mình trả”. Cách xưng hô và ảnh đại diện đều quen thuộc nhưng người đó không nghe cuộc gọi.",actions:["Gọi vào số điện thoại đã lưu từ trước, không gọi số mới được gửi trong tin nhắn.","Xác minh bằng một câu hỏi riêng hoặc phương thức đã thống nhất.","Không chuyển tiền chỉ dựa trên ảnh chụp màn hình hay lời nhắn thúc giục.","Báo cho chủ tài khoản qua kênh khác nếu nghi bị chiếm quyền."],tip:"Có thể thống nhất trong nhóm bạn và gia đình một “mật hiệu xác minh” không đăng công khai để dùng khi có yêu cầu khẩn cấp."},
+ {caseTitle:"AN TOÀN GIAO DỊCH: Đừng để bị dẫn dắt",caseText:"Kẻ gian có thể gửi ảnh biên lai giả, yêu cầu hoàn tiền, báo giao dịch treo hoặc hướng dẫn cài ứng dụng để “hỗ trợ”. Chỉ ứng dụng ngân hàng của chính bạn mới xác nhận được tiền đã vào tài khoản.",actions:["Tự mở ứng dụng ngân hàng để kiểm tra số dư và lịch sử giao dịch.","Không chia sẻ màn hình, mật khẩu, OTP, PIN hoặc thông tin thẻ.","Không cài ứng dụng từ file gửi qua chat; không bật quyền trợ năng/điều khiển từ xa theo hướng dẫn lạ.","Gọi ngân hàng bằng số trên thẻ hoặc website chính thức khi có dấu hiệu bất thường."],tip:"Không có khoản thưởng hay hoàn tiền hợp lý nào yêu cầu bạn tiết lộ OTP để nhận."},
+ {caseTitle:"NHẬN DIỆN AI GIẢ MẠO: Xác minh bằng kênh thứ hai",caseText:"Một cuộc gọi video có khuôn mặt người thân, giọng nói quen thuộc và lời đề nghị chuyển tiền khẩn cấp. Công nghệ giả mạo có thể tạo cảm giác rất thuyết phục.",actions:["Ngắt cuộc gọi và gọi lại bằng số đã lưu trước đó.","Đặt câu hỏi riêng hoặc yêu cầu xác minh qua một kênh khác.","Gọi thêm cho người thân khác nếu tình huống liên quan đến tai nạn hoặc cấp cứu.","Không đăng công khai dữ liệu giọng nói, hình ảnh giấy tờ và video riêng tư không cần thiết."],tip:"Đừng cố kết luận thật – giả chỉ bằng một dấu hiệu hình ảnh. Quy trình xác minh độc lập đáng tin cậy hơn cảm giác nhìn/nghe quen thuộc."},
+ {caseTitle:"KỊCH BẢN ỨNG PHÓ: 30 phút đầu tiên",caseText:"Nếu vừa chuyển tiền hoặc cung cấp thông tin đăng nhập, hãy hành động nhanh nhưng bình tĩnh. Không xấu hổ, không che giấu và không trả thêm tiền để “mở khóa” hay “lấy lại tiền”.",actions:["Gọi ngay ngân hàng qua kênh chính thức, thông báo giao dịch nghi lừa đảo và yêu cầu hướng dẫn tra soát/khóa dịch vụ cần thiết.","Đổi mật khẩu từ thiết bị an toàn; thu hồi phiên đăng nhập lạ và bảo vệ email khôi phục.","Lưu tin nhắn, số điện thoại, tài khoản nhận tiền, biên lai, đường link và mốc thời gian.","Trình báo cơ quan Công an gần nhất, cung cấp bằng chứng và làm theo hướng dẫn."],tip:"Không có cam kết chắc chắn thu hồi được tiền. Cảnh giác dịch vụ “lấy lại tiền bị lừa” yêu cầu đóng phí trước."},
+ {caseTitle:"CAM KẾT AN TOÀN SỐ CỦA TÔI",caseText:"An toàn số không phải một lần đọc xong là đủ. Đó là thói quen được lặp lại mỗi ngày, từ cách đặt mật khẩu đến cách kiểm chứng một lời nhắn.",actions:["Tôi sẽ dừng lại khi bị thúc ép chuyển tiền hoặc cung cấp mã xác thực.","Tôi sẽ xác minh yêu cầu bất thường qua một kênh độc lập.","Tôi sẽ bảo vệ dữ liệu cá nhân và tôn trọng quyền riêng tư của người khác.","Tôi sẽ lưu bằng chứng, báo cáo và tìm trợ giúp khi gặp sự cố."],tip:"Hãy chia sẻ cẩm nang này với ít nhất một người thân hoặc bạn học. Một người biết cách phòng tránh có thể giúp bảo vệ cả cộng đồng."}
+];
+
+
+/* Nội dung mở rộng: kiến thức chuyên sâu, ví dụ và hướng dẫn thực hành */
+const chapterDeepSections = [
+[
+["5. Ba lớp bảo vệ cơ bản","Có thể hình dung an toàn số như ba lớp cửa: lớp thiết bị (khóa màn hình, cập nhật phần mềm), lớp tài khoản (mật khẩu riêng, xác thực đa yếu tố) và lớp hành vi (kiểm chứng người gửi, đường link, yêu cầu chuyển tiền). Một lớp có thể bị vượt qua, nhưng nhiều lớp độc lập sẽ làm giảm đáng kể nguy cơ."],
+["6. Dấu hiệu một tình huống cần cảnh giác","Hãy chậm lại khi xuất hiện một trong các yếu tố: người lạ chủ động liên hệ; thông tin quá hấp dẫn; yêu cầu cung cấp dữ liệu bí mật; thúc ép hành động ngay; yêu cầu chuyển tiền qua tài khoản cá nhân; hoặc cấm bạn hỏi ý kiến người khác."],
+["7. Nguyên tắc S.T.O.P","S – Stop: dừng thao tác; T – Think: nhận diện điều bất thường; O – Observe: kiểm tra người gửi, địa chỉ và bối cảnh; P – Proceed safely: chỉ tiếp tục qua kênh chính thức. Đây là mẹo ghi nhớ, không phải quy trình kỹ thuật thay thế hướng dẫn của ngân hàng hay cơ quan chức năng."]
+],
+[
+["6. Vì sao thủ đoạn thao túng có hiệu quả?","Kẻ gian thường khai thác những phản ứng rất con người: sợ mất tiền, sợ bị phạt, thương người thân, muốn được công nhận hoặc sợ bỏ lỡ cơ hội. Khi bị bất ngờ và căng thẳng, chúng ta dễ tập trung vào mệnh lệnh trước mắt mà quên kiểm tra nguồn tin."],
+["7. Kỹ thuật tạo lòng tin giả","Đối tượng có thể dùng ảnh đại diện, logo, giấy tờ giả, thông tin cá nhân thu thập được hoặc một khoản tiền nhỏ trả trước để tạo cảm giác đáng tin. Việc biết tên, trường học hay một vài chi tiết về bạn không chứng minh họ là người có thẩm quyền."],
+["8. Cách phá vỡ vòng thao túng","Chủ động ngắt cuộc gọi; không tranh luận khi đang hoảng sợ; gọi lại bằng số đã lưu; tìm người thứ hai cùng kiểm tra; và tự truy cập trang chính thức. Một yêu cầu càng khẩn cấp càng cần được xác minh độc lập."],
+["9. Câu hỏi tự kiểm tra","Ai đang yêu cầu mình làm việc này? Vì sao phải làm ngay? Có thể xác minh bằng một kênh khác không? Nếu không làm theo trong 10 phút thì điều gì thực sự xảy ra? Có ai đang cấm mình hỏi người thân không?"]
+],
+[
+["6. Dữ liệu cá nhân có thể bị ghép nối như thế nào?","Một bài đăng cho biết ngày sinh, ảnh thẻ sinh viên, lịch học và địa điểm thường đến có thể giúp người xấu xây dựng kịch bản giả danh thuyết phục. Vì vậy, nguy cơ không chỉ nằm ở một dữ liệu riêng lẻ mà còn ở khả năng kết hợp nhiều mảnh thông tin."],
+["7. Phân biệt dữ liệu công khai và dữ liệu nhạy cảm","Thông tin đã xuất hiện trên mạng không có nghĩa là ai cũng được quyền sử dụng. Số định danh, dữ liệu tài chính, thông tin đăng nhập, vị trí chính xác, hình ảnh giấy tờ và dữ liệu sinh trắc học cần được bảo vệ đặc biệt cẩn trọng."],
+["8. Nguyên tắc tối thiểu hóa dữ liệu","Trước khi điền biểu mẫu, hãy xem đơn vị thu thập là ai, mục đích gì, trường thông tin nào bắt buộc và dữ liệu được sử dụng ra sao. Không gửi ảnh hai mặt giấy tờ hoặc toàn bộ danh bạ nếu mục đích chỉ cần xác minh một thông tin đơn giản."],
+["9. Quyền riêng tư trên thiết bị dùng chung","Không lưu mật khẩu trên máy công cộng; đăng xuất sau khi sử dụng; không chọn “ghi nhớ tôi”; xóa tệp tải xuống có chứa dữ liệu cá nhân; và tránh mở tài khoản ngân hàng trên thiết bị không thuộc quyền kiểm soát."]
+],
+[
+["6. Cách tạo cụm mật khẩu tốt","Một cụm mật khẩu dài gồm nhiều từ ít liên quan với nhau có thể dễ nhớ và khó đoán hơn mật khẩu ngắn dựa trên ngày sinh. Không dùng câu trích dẫn phổ biến, tên trường, tên thú cưng hay thông tin dễ tìm trên mạng xã hội."],
+["7. Trình quản lý mật khẩu và mã dự phòng","Trình quản lý mật khẩu uy tín giúp tạo mật khẩu riêng cho từng dịch vụ. Bảo vệ chính trình quản lý bằng mật khẩu chủ mạnh và xác thực bổ sung. Mã khôi phục cần được cất ở nơi riêng tư, không chụp màn hình rồi gửi qua nhóm chat."],
+["8. Những việc tuyệt đối không nên làm","Không đọc OTP cho người gọi đến; không gửi mã khôi phục; không bấm chấp thuận thông báo đăng nhập mà bạn không khởi tạo; không quét QR đăng nhập theo hướng dẫn của người lạ; không chia sẻ màn hình khi đang mở ứng dụng ngân hàng."],
+["9. Kiểm tra an ninh tài khoản định kỳ","Mỗi tháng, xem danh sách thiết bị đăng nhập, email và số điện thoại khôi phục, ứng dụng được cấp quyền, phương thức xác thực và cảnh báo bảo mật. Gỡ bỏ thiết bị cũ hoặc phiên đăng nhập không nhận ra."]
+],
+[
+["6. Nhận biết tên miền đánh lừa","Kẻ gian có thể thay chữ cái bằng ký tự gần giống, thêm từ phụ, dùng tên miền con gây nhầm lẫn hoặc rút gọn đường link để che địa chỉ thật. Đừng chỉ nhìn dòng chữ hiển thị; hãy kiểm tra địa chỉ đích trước khi nhập thông tin."],
+["7. Tệp đính kèm và ứng dụng độc hại","Tệp APK, ứng dụng ngoài cửa hàng chính thức, file nén có mật khẩu hoặc tài liệu yêu cầu bật macro có thể chứa mã độc. Không cài phần mềm điều khiển từ xa chỉ vì người tự xưng là nhân viên hỗ trợ yêu cầu."],
+["8. Kiểm tra bằng cách độc lập","Đóng trang đáng ngờ; tự mở ứng dụng đã cài hoặc gõ địa chỉ chính thức; tìm thông báo trên website của đơn vị; gọi số chăm sóc khách hàng công bố công khai. Không dùng số điện thoại nằm trong chính tin nhắn nghi vấn."],
+["9. Nếu đã lỡ bấm vào liên kết","Nếu chưa nhập dữ liệu hay tải tệp, đóng trang và không cấp quyền. Nếu đã nhập mật khẩu, đổi ngay từ thiết bị an toàn và thu hồi phiên đăng nhập. Nếu đã cài ứng dụng lạ, ngắt kết nối mạng khi nghi bị điều khiển, không tiếp tục giao dịch và nhờ người có chuyên môn kiểm tra thiết bị."]
+],
+[
+["6. Dấu hiệu tài khoản bị chiếm quyền","Bạn bè nhận tin nhắn vay tiền dù bạn không gửi; mật khẩu bị thay đổi; xuất hiện bài đăng lạ; có phiên đăng nhập ở thiết bị không nhận ra; hoặc bạn không thể truy cập tài khoản. Hãy xử lý qua trang khôi phục chính thức của nền tảng."],
+["7. Bảo vệ hình ảnh và danh tiếng số","Trước khi đăng ảnh người khác, cần cân nhắc sự đồng ý và quyền riêng tư. Không chia sẻ ảnh nhạy cảm, thông tin cá nhân, nội dung chưa kiểm chứng hoặc bài đăng xúc phạm. Dấu vết số có thể được sao chép và tồn tại lâu hơn dự kiến."],
+["8. Ứng xử khi gặp bắt nạt hoặc tống tiền trực tuyến","Không đáp trả bằng cách gửi thêm hình ảnh, tiền hoặc dữ liệu riêng tư. Lưu bằng chứng, chặn và báo cáo tài khoản, nói với người lớn đáng tin cậy/nhà trường và trình báo cơ quan chức năng nếu có đe dọa, cưỡng ép hoặc phát tán hình ảnh riêng tư."],
+["9. Xây dựng mạng lưới hỗ trợ","Thống nhất với gia đình một cách xác minh khi có yêu cầu khẩn cấp; báo cho bạn bè khi tài khoản bị giả mạo; và khuyến khích mọi người hỏi lại trước khi chuyển tiền. An toàn cộng đồng bắt đầu từ việc không phán xét người bị hại."]
+],
+[
+["6. Phân biệt chuyển khoản, thanh toán và hoàn tiền","Không xác nhận giao dịch bằng ảnh chụp màn hình của người khác. Mở ứng dụng ngân hàng của chính bạn, kiểm tra số dư khả dụng, lịch sử giao dịch và trạng thái giao dịch. Nếu có chênh lệch, liên hệ ngân hàng để được xác minh."],
+["7. Cảnh giác với chia sẻ màn hình","Chia sẻ màn hình có thể làm lộ số dư, mã giao dịch, tin nhắn OTP và thông tin cá nhân. Ứng dụng điều khiển từ xa có thể cho phép người khác quan sát hoặc thao tác trên thiết bị. Không cài đặt hay cấp quyền theo hướng dẫn từ cuộc gọi không xác minh."],
+["8. Bảo vệ thẻ và ví điện tử","Không gửi ảnh đầy đủ hai mặt thẻ; không lưu mã PIN cùng thẻ; bật thông báo biến động số dư; đặt hạn mức giao dịch phù hợp nếu ngân hàng hỗ trợ; và khóa phương thức thanh toán khi nghi bị lộ."],
+["9. Quy trình trước khi xác nhận thanh toán","Đọc tên người nhận và số tiền; kiểm tra nội dung; xác nhận đúng mục đích; không giao dịch khi đang bị thúc ép; lưu lại chứng từ từ ứng dụng chính thức. Nếu người bán yêu cầu chuyển vào tài khoản cá nhân không liên quan, cần xác minh thêm."]
+],
+[
+["6. Những giới hạn của công cụ phát hiện Deepfake","Các dấu hiệu như khẩu hình chưa khớp, ánh sáng bất thường hoặc giọng nói thiếu tự nhiên chỉ là gợi ý, không phải bằng chứng kết luận. Công cụ phát hiện AI cũng có thể nhận diện sai; không nên dùng một kết quả tự động làm căn cứ duy nhất."],
+["7. Kịch bản giả giọng người thân","Đối tượng có thể thu thập đoạn ghi âm công khai để mô phỏng giọng nói, sau đó gọi báo tai nạn hoặc sự cố và yêu cầu chuyển tiền. Hãy kết thúc cuộc gọi, gọi lại số đã lưu và liên hệ thêm người có liên quan."],
+["8. Bảo vệ dấu vết sinh trắc học","Không gửi video quay khuôn mặt, giọng nói đọc câu bất thường hoặc ảnh chân dung theo yêu cầu từ tài khoản lạ. Kiểm tra chính sách quyền riêng tư của ứng dụng nhận diện khuôn mặt và chỉ dùng dịch vụ cần thiết."],
+["9. Quy tắc xác minh hai kênh","Khi nhận yêu cầu tiền hoặc thông tin nhạy cảm, hãy xác minh qua một phương tiện độc lập: cuộc gọi đến số đã lưu, gặp trực tiếp, hoặc hỏi người thứ hai. Không xác minh bằng cách gọi lại chính số vừa gọi đến."]
+],
+[
+["7. Nếu đã cài ứng dụng đáng ngờ","Không tiếp tục nhập mật khẩu hay mở ngân hàng. Dùng một thiết bị khác đáng tin cậy để liên hệ ngân hàng và đổi thông tin đăng nhập. Nhờ đơn vị kỹ thuật kiểm tra thiết bị; chỉ khôi phục cài đặt khi đã sao lưu dữ liệu cần thiết và hiểu rõ hậu quả."],
+["8. Hồ sơ bằng chứng nên chuẩn bị","Ghi lại thời gian, diễn biến, số điện thoại/tài khoản liên hệ, tên tài khoản nhận tiền, ngân hàng nhận, số tiền, mã giao dịch, đường link, email và ảnh chụp màn hình. Giữ bản gốc nếu có thể; không chỉnh sửa làm mất thông tin thời gian."],
+["9. Trình báo và phối hợp","Trình bày sự việc theo trình tự thời gian, cung cấp bằng chứng và thông tin giao dịch cho cơ quan Công an. Đồng thời làm theo hướng dẫn của ngân hàng và nền tảng liên quan. Việc báo sớm giúp các bên có cơ hội xử lý kịp thời hơn, nhưng không bảo đảm chắc chắn thu hồi được tiền."],
+["10. Chăm sóc tâm lý sau sự cố","Người bị lừa thường cảm thấy xấu hổ, sợ bị trách móc hoặc tự đổ lỗi. Hãy tìm người đáng tin cậy để hỗ trợ, tránh tự cô lập và cảnh giác với người tiếp cận hứa lấy lại tiền. Nạn nhân cần được hỗ trợ, không phải bị phán xét."]
+],
+[
+["11. Xây dựng thói quen an toàn số hằng tuần","Dành vài phút kiểm tra cập nhật hệ điều hành, quyền ứng dụng, phiên đăng nhập, mật khẩu quan trọng và cài đặt riêng tư. Xóa ứng dụng không dùng; sao lưu dữ liệu quan trọng; rà soát các thiết bị đang đăng nhập."],
+["12. Khi tham gia nhóm lớp và hoạt động trường","Không đăng công khai danh sách lớp kèm số điện thoại, lịch học, mã sinh viên hoặc giấy tờ. Khi thu thập thông tin cho hoạt động, chỉ người phụ trách cần thiết được truy cập; không chia sẻ bảng dữ liệu ra ngoài nhóm."],
+["13. Trở thành người lan tỏa an toàn số","Khi chia sẻ cảnh báo, ghi rõ nguồn và thời điểm; không đăng lại số tài khoản hay thông tin riêng tư của người bị hại; không suy đoán danh tính nghi phạm; không phát tán tin chưa xác minh. Một cảnh báo tốt giúp cộng đồng nhận biết thủ đoạn mà vẫn tôn trọng người liên quan."],
+["14. Bộ câu hỏi tự đánh giá","Mình có dùng mật khẩu riêng cho email và ngân hàng không? Đã bật xác thực nhiều lớp chưa? Có biết cách gọi lại người thân để xác minh không? Có thường kiểm tra tên miền trước khi đăng nhập không? Nếu bị lừa, mình biết liên hệ ngân hàng và trình báo ở đâu chưa?"]
+]
+];
+
+const chapterIllustrations = [
+ {emoji:"🛡️",title:"Ba lớp phòng vệ số",sub:"THIẾT BỊ · TÀI KHOẢN · HÀNH VI",cards:[["01","Thiết bị","Khóa màn hình · cập nhật"],["02","Tài khoản","Mật khẩu riêng · MFA"],["03","Thói quen","Dừng lại · kiểm chứng"]]},
+ {emoji:"🧠",title:"Bẫy tâm lý thường gặp",sub:"NHẬN DIỆN CẢM XÚC BỊ KHAI THÁC",cards:[["⚡","Khẩn cấp","Làm ngay, không được chậm"],["⚠️","Sợ hãi","Dọa khóa tài khoản, bắt giữ"],["🎁","Lòng tham","Quà tặng, lợi nhuận cao"]]},
+ {emoji:"🔐",title:"Bản đồ dữ liệu cá nhân",sub:"MỘT MẢNH THÔNG TIN CÓ THỂ MỞ RA MẢNH KHÁC",cards:[["👤","Danh tính","Họ tên · ngày sinh"],["📍","Thói quen","Vị trí · lịch trình"],["💳","Tài chính","Tài khoản · giao dịch"]]},
+ {emoji:"🔑",title:"Lớp khóa tài khoản",sub:"MẬT KHẨU + XÁC THỰC + CẢNH GIÁC",cards:[["🔑","Mật khẩu","Dài và riêng biệt"],["📲","Xác thực","Bật MFA/2FA"],["🚫","OTP","Không đọc cho ai"]]},
+ {emoji:"🔎",title:"Soi đường link trước khi mở",sub:"NGUỒN GỬI → TÊN MIỀN → MỤC ĐÍCH",cards:[["01","Người gửi","Có đúng người không?"],["02","Địa chỉ","Tên miền có chuẩn?"],["03","Yêu cầu","Có đòi dữ liệu/tiền?"]]},
+ {emoji:"💬",title:"An toàn trên mạng xã hội",sub:"KẾT NỐI CÓ Ý THỨC · CHIA SẺ CÓ TRÁCH NHIỆM",cards:[["👁️","Quyền riêng tư","Ai xem được bài đăng?"],["☎️","Xác minh","Gọi số đã lưu"],["🚩","Báo cáo","Lưu bằng chứng"]]},
+ {emoji:"💳",title:"Giao dịch an toàn",sub:"KIỂM TRA TRƯỚC KHI XÁC NHẬN",cards:[["01","Người nhận","Đúng tên, đúng số"],["02","Số tiền","Đúng mục đích"],["03","Xác nhận","Không bị thúc ép"]]},
+ {emoji:"🎭",title:"Khi khuôn mặt có thể bị giả",sub:"ĐỪNG CHỈ TIN VÀO MẮT VÀ TAI",cards:[["🎥","Video","Có thể bị tạo/chỉnh sửa"],["🎙️","Giọng nói","Có thể bị mô phỏng"],["☎️","Xác minh","Gọi lại kênh độc lập"]]},
+ {emoji:"🧭",title:"Sáu bước ứng phó",sub:"DỪNG · KHÓA · LƯU · BÁO",cards:[["1–2","Dừng & liên hệ","Ngừng chuyển tiền"],["3–4","Bảo vệ & lưu","Đổi mật khẩu, giữ chứng cứ"],["5–6","Trình báo","Cảnh báo người liên quan"]]},
+ {emoji:"🌐",title:"Cam kết an toàn số",sub:"MỖI NGÀY MỘT THÓI QUEN TỐT",cards:[["01","Kiểm chứng","Không tin vội"],["02","Bảo vệ","Không lộ dữ liệu"],["03","Lan tỏa","Chia sẻ có trách nhiệm"]]}
+];
+
+let currentChapter = 0;
+
+function renderBook(){
+ const menu=document.getElementById("chapterMenu");
+ if(menu){
+  menu.innerHTML=chapters.map((chapter,index)=>`
+   <button class="chapter-link ${index===currentChapter?'selected':''}" onclick="selectChapter(${index})">
+    <b>${String(index+1).padStart(2,'0')}</b> · ${chapter.title}
+   </button>`).join("");
+ }
+ const c=chapters[currentChapter];
+ const extra=chapterExtras[currentChapter] || {};
+ let content=`
+  <div class="chapter-overline">CHƯƠNG ${String(currentChapter+1).padStart(2,'0')} · CẨM NANG THỰC HÀNH</div>
+  <h1>${c.title}</h1>
+  <p class="chapter-subtitle">${c.subtitle}</p>
+  <div class="chapter-intro">Kiến thức cốt lõi, dấu hiệu nhận biết và cách tự bảo vệ trong tình huống thường gặp.</div>
+ `;
+ const illustration=chapterIllustrations[currentChapter];
+ if(illustration){
+  content+=`<div class="chapter-illustration"><div class="illustration-head"><div class="illustration-icon">${illustration.emoji}</div><div><strong>${illustration.title}</strong><small>${illustration.sub}</small></div></div><div class="illustration-cards">${illustration.cards.map(card=>`<div class="illustration-card"><b>${card[0]}</b><strong>${card[1]}</strong><span>${card[2]}</span></div>`).join("")}</div></div>`;
+ }
+ c.sections.forEach((item,index)=>{
+  content+=`<h2><span>${String(index+1).padStart(2,'0')}</span>${item[0]}</h2><p>${item[1]}</p>`;
+ });
+ (chapterDeepSections[currentChapter]||[]).forEach((item,index)=>{
+  content+=`<div class="chapter-deep-section"><h2><span>${String(c.sections.length+index+1).padStart(2,'0')}</span>${item[0]}</h2><p>${item[1]}</p></div>`;
+ });
+ content+=`<div class="chapter-endline"><b>ĐIỀU ĐỌNG LẠI SAU CHƯƠNG NÀY</b>Hãy ghi nhớ một nguyên tắc: không vội vàng trước yêu cầu liên quan đến tiền, dữ liệu cá nhân hoặc quyền truy cập tài khoản. Luôn xác minh bằng một kênh độc lập.</div>`;
+ if(c.note)content+=`<div class="book-note"><b>✦ GHI NHỚ</b><p>${c.note}</p></div>`;
+ if(c.warning)content+=`<div class="book-warning"><b>⚠ ĐIỀU CẦN CẢNH GIÁC</b><p>${c.warning}</p></div>`;
+ if(extra.caseTitle){
+  content+=`<div class="book-practice"><div class="practice-tag">GÓC THỰC HÀNH</div><h2>${extra.caseTitle}</h2><p>${extra.caseText}</p><h3>Ba việc nên làm</h3><ol>${extra.actions.map(x=>`<li>${x}</li>`).join("")}</ol><div class="practice-tip"><b>LỜI KHUYÊN</b><br>${extra.tip}</div></div>`;
+ }
+ document.getElementById("chapterContent").innerHTML=content;
+ document.getElementById("chapterNumber").textContent=`CHƯƠNG ${String(currentChapter+1).padStart(2,'0')} / ${String(chapters.length).padStart(2,'0')}`;
+ const label=String(currentChapter+1).padStart(2,"0");
+ document.getElementById("bookPageNumber").textContent=`${label} / ${String(chapters.length).padStart(2,"0")}`;
+ document.getElementById("bookFooterNumber").textContent=label;
+ document.getElementById("leftLeafNumber").textContent=label;
+ document.getElementById("leftChapterTitle").textContent=`CHƯƠNG ${label}`;
+ document.getElementById("leftChapterSubtitle").textContent=c.title;
+ document.getElementById("bookProgress").style.width=((currentChapter+1)/chapters.length*100)+"%";
+ document.getElementById("prevChapter").disabled=currentChapter===0;
+ document.getElementById("nextChapter").disabled=currentChapter===chapters.length-1;
+ if(menu)menu.querySelectorAll(".chapter-link").forEach((button,index)=>button.classList.toggle("selected",index===currentChapter));
+}
+
+function selectChapter(index){
+ if(index<0||index>=chapters.length||index===currentChapter)return;
+ const direction=index>currentChapter?'next':'prev';
+ const spread=document.querySelector("#guide .book-spread");
+ const oldLeaf=spread?.querySelector(".book-right-leaf");
+ let turningSheet=null;
+
+ /* Chụp lại nguyên trang cũ để nó trở thành tờ giấy đang lật */
+ if(spread&&oldLeaf){
+  turningSheet=oldLeaf.cloneNode(true);
+  turningSheet.classList.add("page-turn-sheet",direction==="next"?"turn-next":"turn-prev");
+  turningSheet.removeAttribute("id");
+ }
+
+ currentChapter=index;
+ renderBook();
+
+ if(spread&&turningSheet){
+  spread.appendChild(turningSheet);
+  window.setTimeout(()=>turningSheet.remove(),850);
+ }
+}
+
+function changeChapter(step){
+ selectChapter(currentChapter+step);
+}
+
+function printBook(){
+ const printWindow=window.open("","_blank");
+ if(!printWindow){
+  alert("Trình duyệt đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên rồi thử lại.");
+  return;
+ }
+
+ const allChapters=chapters.map((c,index)=>`
+  <section class="chapter">
+   <div class="label">LÁ CHẮN SỐ · CHƯƠNG ${index+1}</div>
+   <h1>${c.title}</h1><p><i>${c.subtitle}</i></p>
+   ${c.sections.map(s=>`<h2>${s[0]}</h2><p>${s[1]}</p>`).join("")}
+   ${(chapterDeepSections[index]||[]).map(s=>`<h2>${s[0]}</h2><p>${s[1]}</p>`).join("")}
+   ${chapterIllustrations[index]?`<div class="note"><b>${chapterIllustrations[index].title}</b><p>${chapterIllustrations[index].cards.map(x=>x[1]+": "+x[2]).join(" · ")}</p></div>`:""}
+   ${c.note?`<div class="note"><b>GHI NHỚ:</b> ${c.note}</div>`:""}
+   ${c.warning?`<div class="warning"><b>CẢNH BÁO:</b> ${c.warning}</div>`:""}
+   ${chapterExtras[index]?`<div class="note"><b>${chapterExtras[index].caseTitle}</b><p>${chapterExtras[index].caseText}</p><ol>${chapterExtras[index].actions.map(x=>`<li>${x}</li>`).join("")}</ol><b>LỜI KHUYÊN:</b> ${chapterExtras[index].tip}</div>`:""}
+  </section>
+ `).join("");
+
+ printWindow.document.write(`
+ <!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">
+ <title>Cẩm nang an toàn số - Lá Chắn Số</title>
+ <style>
+ body{font-family:"Be Vietnam Pro",Arial,sans-serif;color:#20344d;line-height:1.8;margin:35px}
+ h1{color:#0756a5;font-size:27px}
+ h2{color:#0756a5;font-size:19px;margin-top:25px}
+ p{font-size:14px}
+ .label{color:#168ee8;font-weight:bold;letter-spacing:2px}
+ .chapter{page-break-before:always}
+ .note,.warning{padding:15px;margin:20px 0;background:#edf6ff;border-left:4px solid #168ee8}
+ .warning{background:#fff6e8;border-color:#f0a52b}
+ @media print{body{margin:20mm}.chapter{page-break-before:always}}
+ </style></head><body>
+ <section style="page-break-after:always;padding-top:100px">
+ <h1 style="font-size:36px">🛡️ LÁ CHẮN SỐ</h1>
+ <h1>CẨM NANG AN TOÀN SỐ</h1>
+ <p>Nhận diện nguy cơ · Bảo vệ dữ liệu · Chủ động ứng phó</p>
+ <p>Tài liệu tuyên truyền và giáo dục kỹ năng số · 2026</p>
+ </section>
+ ${allChapters}
+ <script>window.onload=function(){window.print();}<\/script>
+</body></html>`);
+ printWindow.document.close();
+}
+
+/* =====================================
+   HỒ SƠ CẢNH BÁO CÓ NGUỒN
+===================================== */
+
+const scamCases = [
+{
+ id:"langson",
+ time:"18/12/2025; hoạt động tại Campuchia, tiếp nhận đối tượng tại cửa khẩu Long Bình, An Giang.",
+ method:"Làm quen qua mạng xã hội, xây dựng quan hệ tình cảm rồi dụ nạn nhân tham gia website casino/đầu tư giả; hiển thị lợi nhuận ảo và yêu cầu nạp thêm tiền.",
+ consequence:"Khoảng 3.000 người bị hại; 22 đối tượng bị bắt giữ; tổng số tiền giao dịch được công bố trên 7.500 tỷ đồng. Đây là tổng giá trị giao dịch, không đồng nghĩa toàn bộ là số tiền bị chiếm đoạt.",
+ category:"romance",
+ type:"ĐƯỜNG DÂY LỪA ĐẢO XUYÊN QUỐC GIA",
+ title:"Triệt phá đường dây lừa đảo xuyên quốc gia với khoảng 3.000 bị hại",
+ date:"18/12/2025 · Lạng Sơn",
+ image:"https://bocongan.gov.vn/media/bca-media/bocongan-ctv/bocongan-ctv/articles-20251218134511-3f7f39ac-de91-4e15-a197-0a0a3eef4917-anh-1-cong-an-tinh-lang-son-tiep-nhan-cac-oi-tuong-tai-cua-khau-long-binh-tinh-an-giang.jpg",
+ caption:"Công an tỉnh Lạng Sơn tiếp nhận các đối tượng tại cửa khẩu Long Bình, tỉnh An Giang. Ảnh: Bộ Công an.",
+ summary:"Cơ quan chức năng thông tin đã triệt phá đường dây lừa đảo hoạt động xuyên quốc gia, với khoảng 3.000 người bị hại và tổng số tiền giao dịch được xác định trên 7.500 tỷ đồng.",
+ lead:"Theo thông tin do Bộ Công an công bố ngày 18/12/2025, Công an tỉnh Lạng Sơn phối hợp các đơn vị liên quan triệt phá đường dây lừa đảo trên không gian mạng hoạt động tại Campuchia. Vụ việc cho thấy các kịch bản thao túng tình cảm và dụ đầu tư có thể được tổ chức thành mạng lưới xuyên biên giới.",
+ facts:["Khoảng 3.000 người bị hại theo thông tin công bố.","22 đối tượng bị bắt giữ trong chuyên án.","Tổng số tiền giao dịch trên 7.500 tỷ đồng; đây là giá trị giao dịch được nêu trong bài, không nên diễn giải thành toàn bộ số tiền bị chiếm đoạt."],
+ paragraphs:[
+  ["Thủ đoạn được mô tả","Các đối tượng sử dụng tài khoản mạng xã hội giả để làm quen, xây dựng quan hệ tình cảm và tạo lòng tin. Sau đó, chúng dẫn dụ nạn nhân truy cập các website casino hoặc đầu tư giả, hiển thị lợi nhuận ảo nhằm khiến người tham gia tiếp tục nạp tiền."],
+  ["Cách thức mở rộng","Theo thông tin điều tra được công bố, hoạt động có yếu tố xuyên biên giới và liên quan đến việc dụ dỗ, tuyển mộ người tham gia vào các cơ sở lừa đảo tại Campuchia."],
+  ["Bài học cảnh giác","Không chuyển tiền vào nền tảng đầu tư do người mới quen giới thiệu; không tin số dư hoặc lợi nhuận hiển thị trên website chưa được kiểm chứng; đặc biệt cảnh giác khi người trò chuyện tình cảm nhanh chóng chuyển sang đề nghị đầu tư."]
+ ],
+ source:"https://www.mps.gov.vn/bai-viet/cong-an-lang-son-triet-pha-duong-day-lua-dao-tren-khong-gian-mang-hoat-dong-o-campuchia-voi-gan-3-000-bi-hai-so-tien-giao-dich-tren-7-500-ty-dong-1766040617",
+ sourceName:"Bộ Công an"
+},
+{
+ id:"dongnai",
+ time:"13/02/2026; chuyên án do Công an tỉnh Đồng Nai phối hợp triển khai, hoạt động lừa đảo trên phạm vi nhiều tỉnh thành.",
+ method:"Giả danh nữ sinh viên Việt Nam ở nước ngoài để làm quen, tạo quan hệ tình cảm; sau đó mời tham gia nhiệm vụ thương mại điện tử trên ứng dụng giả, yêu cầu nạp tiền và đóng thêm phí thuế/xác minh/rút tiền.",
+ consequence:"14 đối tượng bị bắt giữ; hàng nghìn nạn nhân; số tiền chiếm đoạt được cơ quan chức năng thông tin hơn 2.500 tỷ đồng.",
+ category:"romance",
+ type:"LỪA ĐẢO TÌNH CẢM KẾT HỢP NHIỆM VỤ ONLINE",
+ title:"Đường dây giả danh nữ du học sinh, dụ nạn nhân nạp tiền làm nhiệm vụ",
+ date:"13/02/2026 · Đồng Nai",
+ image:"https://bocongan.gov.vn/media/bca-media/bocongan-ctv/bocongan-ctv/photo-library-20260213212511-135ffa4d-a212-46fb-97ed-19333c555c78-a12.jpg",
+ caption:"Hình ảnh một số đối tượng bị bắt trong chuyên án. Ảnh: Bộ Công an.",
+ summary:"Cơ quan chức năng thông tin bắt giữ 14 đối tượng trong chuyên án lừa đảo quy mô lớn; thủ đoạn kết hợp làm quen tình cảm với các ứng dụng làm nhiệm vụ thương mại điện tử giả.",
+ lead:"Ngày 13/02/2026, Bộ Công an đăng tải thông tin về chuyên án do Công an tỉnh Đồng Nai phối hợp các đơn vị triệt phá. Các đối tượng bị cáo buộc sử dụng danh tính giả để tiếp cận nạn nhân, sau đó dẫn dụ tham gia các ứng dụng làm nhiệm vụ trực tuyến.",
+ facts:["14 đối tượng bị bắt giữ theo thông tin công bố.","Số tiền chiếm đoạt được cơ quan chức năng nêu là hơn 2.500 tỷ đồng.","Thủ đoạn nhắm đến nhiều nạn nhân trên phạm vi cả nước."],
+ paragraphs:[
+  ["Từ làm quen đến tạo lòng tin","Các đối tượng sử dụng hình ảnh và danh tính giả, tự giới thiệu là nữ sinh viên Việt Nam ở nước ngoài để kết bạn, trò chuyện và xây dựng quan hệ tình cảm với nam giới."],
+  ["Dụ nạp tiền qua ứng dụng giả","Sau khi tạo được lòng tin, nạn nhân được mời tham gia các ứng dụng làm nhiệm vụ thương mại điện tử. Ban đầu, hệ thống có thể hiển thị khoản hoa hồng hoặc lợi nhuận để khuyến khích tiếp tục nạp tiền. Khi muốn rút tiền, nạn nhân bị yêu cầu đóng thêm các khoản như thuế, xác minh hoặc phí rút tiền."],
+  ["Bài học cảnh giác","Không nạp tiền để nhận hoa hồng trên ứng dụng do người quen qua mạng giới thiệu. Việc phải liên tục đóng thêm tiền mới được rút khoản đã nạp là dấu hiệu rủi ro rất cao."]
+ ],
+ source:"https://www.bocongan.gov.vn/bai-viet/cong-an-tinh-dong-nai-phoi-hop-triet-pha-chuyen-an-lua-dao-tren-khong-gian-mang-quy-mo-dac-biet-lon-1770992938",
+ sourceName:"Bộ Công an"
+},
+{
+ id:"ninhbinh",
+ time:"26/06/2026; đường dây hoạt động xuyên quốc gia trên không gian mạng.",
+ method:"Giả danh công an, viện kiểm sát, tòa án, ngân hàng hoặc cơ quan thuế; sử dụng website/ứng dụng giả, tuyển cộng tác viên, dụ đầu tư tài chính/tiền mã hóa và chiếm quyền tài khoản.",
+ consequence:"12 đối tượng bị bắt giữ; số tiền chiếm đoạt được cơ quan chức năng thông tin hơn 250 tỷ đồng.",
+ category:"impersonation",
+ type:"ĐƯỜNG DÂY LỪA ĐẢO XUYÊN QUỐC GIA",
+ title:"Triệt phá đường dây lừa đảo chiếm đoạt hơn 250 tỷ đồng",
+ date:"26/06/2026 · Ninh Bình",
+ image:"https://bocongan.gov.vn/media/bca-media/bocongan-ctv/bocongan-ctv/photo-library-20260626165511-352a22bc-f5f6-4bd4-8fd4-1c56ab032d25-2.JPG",
+ caption:"Hình ảnh các đối tượng và tang vật vụ án theo thông tin công bố. Ảnh: Bộ Công an.",
+ summary:"12 đối tượng bị bắt giữ; cơ quan chức năng thông tin đường dây sử dụng nhiều kịch bản giả danh cơ quan nhà nước, tuyển cộng tác viên và đầu tư tài chính.",
+ lead:"Theo bài viết của Bộ Công an ngày 26/06/2026, Công an tỉnh Ninh Bình triệt phá đường dây lừa đảo xuyên quốc gia trên không gian mạng, với số tiền chiếm đoạt được thông tin là hơn 250 tỷ đồng.",
+ facts:["12 đối tượng bị bắt giữ theo thông tin công bố.","Số tiền chiếm đoạt được nêu: hơn 250 tỷ đồng.","Các kịch bản được mô tả gồm giả danh cơ quan chức năng, việc làm online, đầu tư tài chính và nhiều hình thức khác."],
+ paragraphs:[
+  ["Nhiều kịch bản giả mạo","Các đối tượng bị điều tra về việc giả danh công an, viện kiểm sát, tòa án, ngân hàng hoặc cơ quan thuế; sử dụng website và ứng dụng giả để tạo lòng tin, lấy thông tin và chiếm đoạt tài sản."],
+  ["Mở rộng sang nhiều lĩnh vực","Thông tin công bố còn đề cập các thủ đoạn tuyển cộng tác viên, mời đầu tư tài chính hoặc tiền mã hóa, chiếm quyền tài khoản mạng xã hội và giả danh sĩ quan quân đội để đặt mua hàng, yêu cầu doanh nghiệp chuyển tiền."],
+  ["Bài học cảnh giác","Cơ quan nhà nước không yêu cầu người dân chuyển tiền vào tài khoản cá nhân để chứng minh vô tội. Doanh nghiệp cần xác minh độc lập mọi đơn đặt hàng, giấy tờ và danh tính người liên hệ."]
+ ],
+ source:"https://www.mps.gov.vn/bai-viet/cong-an-tinh-ninh-binh-triet-pha-duong-day-lua-dao-xuyen-quoc-gia-tren-khong-gian-mang-chiem-doat-so-tien-hon-250-ty-dong-1782467801",
+ sourceName:"Bộ Công an"
+},
+{
+ id:"daklak",
+ time:"22/05/2026; địa bàn được nêu trong bài viết gồm Buôn Ma Thuột, Đắk Lắk và các địa phương liên quan hoạt động đấu giá.",
+ method:"Tự xưng là nhân viên trung tâm đấu giá, sử dụng giấy tờ tham gia đấu giá giả và mời gọi góp vốn/đầu tư vào tài sản được giới thiệu đang đấu giá tại nhiều tỉnh.",
+ consequence:"Hai đối tượng bị tạm giữ hình sự để điều tra; thông tin ban đầu nêu hai người bị hại tại Buôn Ma Thuột và thiệt hại hơn 300 tỷ đồng. Vụ việc đang được điều tra tại thời điểm đăng.",
+ category:"auction",
+ type:"GIẢ DANH ĐẤU GIÁ TÀI SẢN",
+ title:"Bắt 2 đối tượng bị điều tra về hành vi lừa đảo hơn 300 tỷ đồng",
+ date:"22/05/2026 · Đắk Lắk",
+ image:"https://bocongan.gov.vn/media/bca-media/bocongan-ctv/bocongan-ctv/articles-20260522115401-a84a50cb-ae07-4b5d-b665-288daf2d3b3f-2aoboqy8ddgrqao235f9kz9fuswpfhy6sxrwx6gw.jpg",
+ caption:"Hình ảnh do cơ quan chức năng công bố trong bài viết về việc tạm giữ hình sự. Ảnh: Bộ Công an.",
+ summary:"Hai người bị tạm giữ hình sự để điều tra về hành vi lừa đảo thông qua việc giả danh nhân viên trung tâm đấu giá, làm giả hồ sơ và mời gọi góp vốn.",
+ lead:"Ngày 22/05/2026, Bộ Công an thông tin Công an tỉnh Đắk Lắk đã tạm giữ hình sự hai đối tượng để điều tra vụ việc có dấu hiệu lừa đảo chiếm đoạt tài sản liên quan hoạt động đấu giá.",
+ facts:["Hai đối tượng bị tạm giữ hình sự tại thời điểm bài viết được đăng.","Cơ quan điều tra xác định ban đầu có hai người bị hại tại Buôn Ma Thuột.","Số tiền thiệt hại được thông tin là hơn 300 tỷ đồng; vụ việc đang được điều tra tại thời điểm công bố."],
+ paragraphs:[
+  ["Giả danh người trong lĩnh vực đấu giá","Theo thông tin ban đầu, các đối tượng tự xưng là nhân viên trung tâm đấu giá, sử dụng giấy tờ tham gia đấu giá giả và mời gọi người khác đầu tư vào các tài sản được giới thiệu là đang tổ chức đấu giá tại nhiều địa phương."],
+  ["Dùng hồ sơ để tạo lòng tin","Việc sử dụng giấy tờ, thông tin về tài sản và quy trình đấu giá khiến người tham gia tin rằng cơ hội đầu tư là có thật, từ đó chuyển tiền theo hướng dẫn."],
+  ["Bài học cảnh giác","Trước khi tham gia đấu giá hoặc góp vốn, cần tự liên hệ đơn vị tổ chức thông qua thông tin công khai chính thức, kiểm tra thông báo đấu giá và không chuyển tiền vào tài khoản cá nhân chỉ dựa trên lời giới thiệu."]
+ ],
+ source:"https://www.bocongan.gov.vn/bai-viet/dak-lak-bat-2-doi-tuong-lua-dao-chiem-doat-hon-300-ty-dong-1779425816",
+ sourceName:"Bộ Công an"
+},
+{
+ id:"laocai",
+ time:"24/08/2025; hoạt động qua livestream YouTube tại Lào Cai.",
+ method:"Livestream giới thiệu đá thô có thể chứa ruby/đá quý; dùng khoảng 70 tài khoản YouTube giả để bình luận, đặt mua, tạo lòng tin; hàng giao không có giá trị như quảng cáo.",
+ consequence:"11 đối tượng bị bắt giữ hoặc ra đầu thú; số tiền chiếm đoạt được thông tin khoảng 10 tỷ đồng.",
+ category:"livestream",
+ type:"LỪA ĐẢO QUA LIVESTREAM BÁN HÀNG",
+ title:"Triệt phá nhóm livestream bán đá “đổ thạch” để chiếm đoạt tài sản",
+ date:"24/08/2025 · Lào Cai",
+ image:"https://bocongan.gov.vn/media/bca-media/photo-library-20250825141454-bf8d59d0-4795-4a12-ac80-9066348bcbfc-1-oi-tuong-hoang-van-giang.JPG",
+ caption:"Hình ảnh đối tượng được đăng trong thông tin vụ việc. Ảnh: Bộ Công an.",
+ summary:"11 đối tượng bị bắt giữ hoặc ra đầu thú; nhóm này dùng nhiều tài khoản YouTube giả để tạo tương tác, quảng bá đá có giá trị cao nhưng thực tế không như giới thiệu.",
+ lead:"Bài viết của Bộ Công an ngày 24/08/2025 cho biết Công an tỉnh Lào Cai triệt phá nhóm đối tượng bị điều tra về hành vi lừa đảo chiếm đoạt tài sản thông qua livestream bán đá “đổ thạch”.",
+ facts:["11 đối tượng bị bắt giữ hoặc ra đầu thú theo thông tin công bố.","Số tiền chiếm đoạt được thông tin khoảng 10 tỷ đồng.","Nhóm sử dụng khoảng 70 tài khoản YouTube giả để tạo tương tác và lòng tin."],
+ paragraphs:[
+  ["Dựng lòng tin bằng lượt mua giả","Các đối tượng tổ chức livestream trên YouTube, giới thiệu những viên đá có thể chứa ruby hoặc đá quý giá trị cao. Nhiều tài khoản giả được dùng để bình luận, đặt mua và tạo cảm giác phiên bán hàng đang diễn ra sôi động."],
+  ["Hàng hóa không như quảng cáo","Người mua nhận được đá không có giá trị như lời giới thiệu hoặc chỉ có những viên đá nhỏ không đáp ứng điều kiện thu mua lại như cam kết."],
+  ["Bài học cảnh giác","Không đánh giá độ uy tín của phiên livestream chỉ qua lượt xem, bình luận hay đơn đặt hàng. Cần kiểm chứng người bán, chính sách hoàn trả và chất lượng hàng hóa từ nguồn độc lập."]
+ ],
+ source:"https://bocongan.gov.vn/bai-viet/cong-an-tinh-lao-cai-triet-pha-nhom-doi-tuong-lua-dao-chiem-doat-tai-san-tren-khong-gian-mang-thong-qua-hinh-thuc-livestream-ban-da-do-thach-1756106563",
+ sourceName:"Bộ Công an"
+}
+];
+
+function renderCases(){
+ const grid=document.getElementById("caseGrid");
+ if(!grid)return;
+ const keyword=(document.getElementById("caseSearch")?.value||"").trim().toLocaleLowerCase("vi");
+ const filter=document.getElementById("caseFilter")?.value||"all";
+ const filtered=scamCases.filter(item=>{
+   const haystack=[item.title,item.type,item.date,item.summary,item.lead,...item.paragraphs.flat()].join(" ").toLocaleLowerCase("vi");
+   return (filter==="all"||item.category===filter)&&haystack.includes(keyword);
+ });
+ const count=document.getElementById("newsCount");
+ if(count)count.textContent=`${filtered.length} / ${scamCases.length} hồ sơ`;
+ if(!filtered.length){
+   grid.innerHTML='<div class="news-empty">Không tìm thấy hồ sơ phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.</div>';
+   return;
+ }
+ grid.innerHTML=filtered.map(item=>`
+  <article class="news-card">
+   <div class="case-cover">${item.image ? `<img src="${item.image}" alt="Ảnh do cơ quan chức năng công bố liên quan hồ sơ vụ việc" loading="lazy" onerror="this.style.display='none'">` : `<div class="case-cover-placeholder"><span>🛡️</span><b>HỒ SƠ CẢNH BÁO</b><small>LÁ CHẮN SỐ · AN TOÀN KHÔNG GIAN MẠNG</small></div>`}<span class="case-cover-tag">${item.image ? 'TƯ LIỆU HÌNH ẢNH · NGUỒN CHÍNH THỨC' : 'TÓM TẮT CẢNH BÁO · CÓ DẪN NGUỒN'}</span></div>
+   <div class="news-caption">${item.caption || 'Hồ sơ tóm tắt từ nguồn cảnh báo công khai được dẫn ở cuối bài.'}</div>
+   <div class="news-card-copy">
+    <small>${item.type}</small>
+    <h3>${item.title}</h3>
+    <div class="news-date">${item.date}</div>
+    <p>${item.summary}</p>
+    <button type="button" onclick="openNews('${item.id}')">Đọc hồ sơ vụ việc →</button>
+   </div>
+  </article>`).join("");
+}
+
+function renderNewsFeature(){
+ const host=document.getElementById("newsFeature");
+ if(!host)return;
+ const item=scamCases[0];
+ host.innerHTML=`
+  <img src="${item.image}" alt="${item.caption}" onerror="this.style.display='none'">
+  <div class="news-feature-copy">
+   <small>HỒ SƠ ĐÁNG CHÚ Ý · ${item.date}</small>
+   <h2>${item.title}</h2>
+   <p>${item.summary}</p>
+   <button type="button" onclick="openNews('${item.id}')">Xem bài viết →</button>
+  </div>`;
+}
+
+function openNews(id){
+ const item=scamCases.find(entry=>entry.id===id);
+ if(!item)return;
+ const article=document.getElementById("newsArticle");
+ article.innerHTML=`
+  <div class="article-kicker">${item.type}</div>
+  <h1 class="article-title">${item.title}</h1>
+  <div class="article-meta">${item.date} · Nguồn: ${item.sourceName}</div>
+  <p class="article-lead">${item.lead}</p>
+  ${item.image ? `<h3>Ảnh tư liệu vụ việc</h3><img class="article-hero" src="${item.image}" alt="Ảnh tư liệu do cơ quan chức năng công bố liên quan vụ việc" onerror="this.style.display='none'"><div class="article-caption">${item.caption}</div>` : `<div class="article-facts"><b>Hồ sơ cảnh báo</b><p>Đây là nội dung tóm tắt từ nguồn cảnh báo được dẫn bên dưới; code 2 không cung cấp ảnh tư liệu cho hồ sơ này.</p></div>`}
+  <div class="dossier-grid">
+   <div class="dossier-field"><b>⏱ Thời gian, địa bàn</b><p>${item.time || item.date}</p></div>
+   <div class="dossier-field"><b>🧩 Cách thức lừa đảo</b><p>${item.method || item.summary}</p></div>
+   <div class="dossier-field" style="grid-column:1/-1"><b>⚠ Hậu quả và kết quả được công bố</b><p>${item.consequence || item.facts.join(" ")}</p></div>
+  </div>
+  <div class="article-facts"><b>Thông tin chính được công bố</b><ul>${item.facts.map(f=>`<li>${f}</li>`).join("")}</ul></div>
+  <div class="article-body">${item.paragraphs.map(p=>`<h3>${p[0]}</h3><p>${p[1]}</p>`).join("")}</div>
+  <a class="article-source" href="${item.source}" target="_blank" rel="noopener noreferrer">Đọc bài viết gốc từ ${item.sourceName} ↗</a>
+  <div class="article-legal">Bài viết này là nội dung tổng hợp phục vụ tuyên truyền, dựa trên thông tin công khai của cơ quan chức năng tại thời điểm đăng tải. Các cụm từ về bắt giữ, tạm giữ hoặc điều tra phản ánh tình trạng được nguồn công bố, không thay thế kết luận điều tra hay bản án có hiệu lực pháp luật.</div>`;
+ const modal=document.getElementById("newsModal");
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeNews(){
+ const modal=document.getElementById("newsModal");
+ if(modal)modal.classList.remove("open");
+ document.body.style.overflow="";
+}
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape")closeNews();
+});
+
+
+
+
+/* =====================================
+   THƯ VIỆN THỦ ĐOẠN CẢNH BÁO (KHÔNG PHẢI HỒ SƠ VỤ ÁN)
+===================================== */
+const scamAlerts=[
+{
+category:"impersonation",
+type:"GIẢ DANH CƠ QUAN CHỨC NĂNG",
+title:"Giả danh Công an, Viện kiểm sát, Tòa án",
+date:"Cảnh báo Bộ Công an · 08/09/2026",
+risk:"CẢNH BÁO CAO",
+summary:"Đối tượng tự xưng cán bộ điều tra, thông báo người dân liên quan đến vụ án hoặc đường dây rửa tiền.",
+method:"Kẻ gian tạo áp lực bằng cáo buộc vi phạm pháp luật, yêu cầu giữ bí mật, cung cấp thông tin cá nhân, tài khoản ngân hàng hoặc chuyển tiền để xác minh.",
+signs:"Cuộc gọi đe dọa; yêu cầu không kể với gia đình; yêu cầu chuyển tiền chứng minh vô tội; gửi văn bản hoặc đường link không rõ nguồn gốc.",
+action:"Không chuyển tiền, không cung cấp OTP. Ngắt liên lạc và chủ động xác minh với cơ quan Công an qua kênh chính thức.",
+source:"https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+sourceName:"Bộ Công an – 25 kịch bản lừa đảo trên không gian mạng năm 2026"
+},
+{
+category:"online",
+type:"THAO TÚNG TÂM LÝ TỪ XA",
+title:"Bắt cóc online – cô lập người trẻ",
+date:"Vụ việc được thông tin · 01/11/2026",
+risk:"CẢNH BÁO CAO",
+summary:"Bộ Công an thông tin các vụ việc người trẻ bị thao túng qua điện thoại và ứng dụng gọi video, dẫn đến tự cô lập và chuyển tiền.",
+method:"Đối tượng giả danh cơ quan chức năng, cáo buộc nạn nhân liên quan đến vụ án, yêu cầu giữ bí mật, di chuyển đến nơi ở riêng và duy trì cuộc gọi video.",
+signs:"Bị yêu cầu cắt liên lạc với gia đình; thuê khách sạn hoặc nhà nghỉ; bật camera liên tục; chuyển tiền hoặc chứng minh tài sản.",
+action:"Dừng cuộc gọi, liên hệ người thân và đến cơ quan Công an gần nhất. Gia đình cần xác minh trực tiếp trước khi chuyển tiền.",
+source:"https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+sourceName:"Bộ Công an – Cảnh báo bắt cóc online nhằm vào người trẻ"
+},
+{
+category:"ai",
+type:"GIẢ MẠO BẰNG CÔNG NGHỆ AI",
+title:"Giả giọng nói, hình ảnh người thân bằng AI",
+date:"Cảnh báo Bộ Công an · 08/09/2026",
+risk:"CẢNH BÁO CAO",
+summary:"Các đối tượng lợi dụng AI, Deepfake và DeepVoice để tạo hình ảnh, video hoặc giọng nói giả mạo người quen.",
+method:"Kẻ gian giả giọng người thân, bạn bè hoặc lãnh đạo để yêu cầu vay tiền, chuyển khoản khẩn cấp hay cung cấp thông tin.",
+signs:"Yêu cầu tiền bất ngờ; nội dung thúc ép; từ chối xác minh qua số điện thoại quen thuộc; thông tin không nhất quán.",
+action:"Gọi lại số điện thoại đã lưu, xác minh qua một kênh độc lập và thống nhất mật khẩu xác nhận trong gia đình.",
+source:"https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+sourceName:"Bộ Công an – 25 kịch bản lừa đảo trên không gian mạng năm 2026"
+},
+{
+category:"job",
+type:"TUYỂN DỤNG, ĐẦU TƯ TRỰC TUYẾN",
+title:"Việc nhẹ lương cao, cộng tác viên online",
+date:"Cảnh báo trong tài liệu Bộ Công an · 2026",
+risk:"CẢNH BÁO CAO",
+summary:"Đối tượng mời làm nhiệm vụ trực tuyến, đánh giá sản phẩm hoặc đầu tư với lời hứa lợi nhuận hấp dẫn.",
+method:"Ban đầu có thể trả hoa hồng nhỏ để tạo lòng tin. Sau đó yêu cầu nạp thêm tiền, đặt cọc, nâng cấp nhiệm vụ hoặc tham gia gói đầu tư lớn.",
+signs:"Không có hợp đồng rõ ràng; yêu cầu ứng tiền; lợi nhuận cam kết bất thường; phải nạp thêm mới được rút tiền.",
+action:"Không chuyển tiền để nhận việc. Kiểm tra pháp nhân tuyển dụng, thông tin doanh nghiệp và giữ lại nội dung trao đổi.",
+source:"https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+sourceName:"Bộ Công an – 25 kịch bản lừa đảo trên không gian mạng năm 2026"
+},
+{
+category:"shopping",
+type:"MUA BÁN TRỰC TUYẾN",
+title:"Biên lai chuyển khoản giả, yêu cầu đặt cọc",
+date:"Cảnh báo trong tài liệu Bộ Công an · 2026",
+risk:"CẢNH BÁO",
+summary:"Giao dịch mua bán trực tuyến có thể bị lợi dụng bằng biên lai giả hoặc yêu cầu đặt cọc trước.",
+method:"Đối tượng gửi ảnh chụp giao dịch giả, giả danh người mua hoặc người bán để yêu cầu giao hàng, hoàn tiền hoặc chuyển khoản.",
+signs:"Chỉ gửi ảnh biên lai; thúc giục giao hàng; yêu cầu hoàn tiền vào tài khoản khác; giá bán thấp bất thường.",
+action:"Kiểm tra tiền thực nhận trong ứng dụng ngân hàng. Không giao hàng hoặc hoàn tiền chỉ dựa trên ảnh chụp.",
+source:"https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+sourceName:"Bộ Công an – 25 kịch bản lừa đảo trên không gian mạng năm 2026"
+},
+{
+category:"fake-news",
+type:"HÌNH ẢNH, VIDEO GIẢ MẠO",
+title:"Phát tán tin giả bằng hình ảnh AI",
+date:"Cảnh báo Bộ Công an · 2026",
+risk:"CẢNH BÁO",
+summary:"Công nghệ AI có thể được sử dụng để tạo hình ảnh, video sai sự thật, sau đó lan truyền trên mạng xã hội.",
+method:"Đối tượng tạo nội dung gây sốc hoặc đánh vào lòng thương cảm, sử dụng hình ảnh cắt ghép và lời kêu gọi chia sẻ để thu hút tương tác.",
+signs:"Không có nguồn xác thực; hình ảnh gây xúc động mạnh; lời kêu gọi chia sẻ gấp; nội dung không xuất hiện trên kênh chính thức.",
+action:"Không chia sẻ ngay. Kiểm tra nguồn đăng, đối chiếu thông tin với cơ quan chức năng và báo cáo nội dung giả mạo.",
+source:"https://www.bocongan.gov.vn/bai-viet/canh-bao-tinh-trang-loi-dung-cong-nghe-ai-tao-dung-phat-tan-thong-tin-gia-mao-tren-khong-gian-mang-1793501165",
+sourceName:"Bộ Công an – Cảnh báo lợi dụng AI tạo dựng thông tin giả mạo"
+}
+];
+
+function renderScamAlerts(){
+ const grid=document.getElementById("alertLibrary");
+ if(!grid)return;
+ const count=document.getElementById("alertCount");
+ if(count)count.textContent=`${scamAlerts.length} chuyên đề cảnh báo`;
+ grid.innerHTML=scamAlerts.map(item=>`
+  <article class="alert-pattern-card">
+   <div class="alert-type">${item.type}</div>
+   <h3>${item.title}</h3>
+   <div class="alert-meta">${item.date} · ${item.sourceName}</div>
+   <span class="alert-risk">${item.risk}</span>
+   <p>${item.summary}</p>
+   <p><b>Thủ đoạn thường gặp:</b> ${item.method}</p>
+   <p><b>Dấu hiệu nhận biết:</b> ${item.signs}</p>
+   <p><b>Cách ứng phó:</b> ${item.action}</p>
+   <a class="alert-source" href="${item.source}" target="_blank" rel="noopener noreferrer">Đọc nguồn cảnh báo gốc ↗</a>
+  </article>`).join("");
+}
+
+/* =====================================
+   TRUNG TÂM HỖ TRỢ GỬI TỐ GIÁC
+===================================== */
+const POLICE_REPORT_EMAIL = "tiepnhantogiactoipham@mps.gov.vn";
+let reportStep = 0;
+function setReportMode(mode){
+ const quick=mode==='quick';
+ document.getElementById('quickReport').style.display=quick?'block':'none';
+ document.getElementById('fullReport').style.display=quick?'none':'block';
+ document.getElementById('quickModeBtn').classList.toggle('active',quick);
+ document.getElementById('fullModeBtn').classList.toggle('active',!quick);
+}
+function goReportStep(step){
+ reportStep=Math.max(0,Math.min(3,step));
+ document.querySelectorAll('#fullReport .report-step').forEach((el,i)=>el.classList.toggle('active',i===reportStep));
+ document.querySelectorAll('#fullReport .step-btn').forEach((el,i)=>el.classList.toggle('active',i===reportStep));
+ document.getElementById('reportProgressBar').style.width=((reportStep+1)*25)+'%';
+ document.getElementById('reportPrev').disabled=reportStep===0;
+ document.getElementById('reportNext').style.display=reportStep===3?'none':'inline-block';
+}
+function moveReportStep(direction){
+ if(direction>0 && reportStep===0){
+  if(!document.getElementById('rType').value || !document.getElementById('rStory').value.trim()){alert('Hãy chọn hình thức lừa đảo và trình bày diễn biến sự việc trước khi tiếp tục.');return;}
+ }
+ if(direction>0 && reportStep===2){
+  for(const id of ['rName','rContact','rAddress']) if(!document.getElementById(id).value.trim()){alert('Vui lòng điền họ tên, số điện thoại và địa chỉ liên hệ.');document.getElementById(id).focus();return;}
+ }
+ goReportStep(reportStep+direction);
+}
+document.addEventListener('change',function(e){
+ if(e.target && e.target.id==='rEvidence'){
+  const files=Array.from(e.target.files||[]);
+  document.getElementById('evidenceList').textContent=files.length?('Đã chọn '+files.length+' tệp: '+files.map(f=>f.name+' ('+Math.round(f.size/1024)+' KB)').join('; ')):'Chưa chọn tệp chứng cứ.';
+ }
+});
+function reportVal(id){return (document.getElementById(id)?.value||'').trim();}
+
+function openReportEmail(subject, body){
+ // Mở Gmail trực tiếp trên trình duyệt
+ const params = new URLSearchParams({
+  view: 'cm',
+  fs: '1',
+  to: POLICE_REPORT_EMAIL,
+  su: subject,
+  body: body
+ });
+
+ const gmailUrl = 'https://mail.google.com/mail/?' + params.toString();
+
+ const gmailWindow = window.open(gmailUrl, '_blank');
+
+ if(!gmailWindow){
+  alert('Trình duyệt đang chặn cửa sổ Gmail. Hãy cho phép Pop-up rồi thử lại.');
+ }
+}
+
+function sendQuickReport(){
+ const type=reportVal('quickType'),story=reportVal('quickStory');
+ if(!type||!story){alert('Hãy chọn hình thức lừa đảo và nhập nội dung sự việc.');return;}
+ if(!document.getElementById('quickConfirm').checked){alert('Vui lòng xác nhận tính trung thực của thông tin trước khi tiếp tục.');return;}
+ const body='Kính gửi cơ quan tiếp nhận tố giác về tội phạm,\n\nTôi muốn cung cấp thông tin về sự việc có dấu hiệu lừa đảo trên không gian mạng.\n\nHình thức/dấu hiệu: '+type+'\n\nNội dung sự việc:\n'+story+'\n\nThông tin liên hệ (nếu cung cấp): '+(reportVal('quickContact')||'Chưa cung cấp')+'\n\nTôi sẵn sàng cung cấp thêm tài liệu, chứng cứ khi được yêu cầu.\n\nTrân trọng.';
+ openReportEmail('Thông tin tố giác hành vi có dấu hiệu lừa đảo trên không gian mạng',body);
+}
+function collectFullReport(){
+ const files=Array.from(document.getElementById('rEvidence').files||[]).map(f=>f.name+' ('+Math.round(f.size/1024)+' KB)');
+ return {
+  type:reportVal('rType'),date:reportVal('rDate'),platform:reportVal('rPlatform'),loss:reportVal('rLoss'),phone:reportVal('rPhone'),url:reportVal('rUrl'),story:reportVal('rStory'),files,evidenceNote:reportVal('rEvidenceNote'),name:reportVal('rName'),contact:reportVal('rContact'),email:reportVal('rEmail'),address:reportVal('rAddress'),secret:document.getElementById('rSecret').checked
+ };
+}
+function complaintText(d){
+ return `ĐƠN TRÌNH BÁO / TỐ GIÁC VỀ HÀNH VI CÓ DẤU HIỆU LỪA ĐẢO TRÊN KHÔNG GIAN MẠNG\n\nKính gửi: Cơ quan có thẩm quyền tiếp nhận, giải quyết tố giác, tin báo về tội phạm.\n\n1. THÔNG TIN NGƯỜI TỐ GIÁC\nHọ và tên: ${d.name}\nSố điện thoại: ${d.contact}\nEmail: ${d.email||'Không cung cấp'}\nĐịa chỉ liên hệ: ${d.address}\nĐề nghị giữ bí mật thông tin: ${d.secret?'Có':'Không đánh dấu'}\n\n2. THÔNG TIN VỤ VIỆC\nHình thức/dấu hiệu: ${d.type}\nThời gian xảy ra: ${d.date||'Không rõ / chưa cung cấp'}\nNền tảng: ${d.platform||'Không cung cấp'}\nSố tiền thiệt hại (VNĐ): ${d.loss||'Chưa xác định / không cung cấp'}\nSố điện thoại/tài khoản liên quan: ${d.phone||'Không cung cấp'}\nĐường link/website: ${d.url||'Không cung cấp'}\n\n3. DIỄN BIẾN SỰ VIỆC\n${d.story}\n\n4. TÀI LIỆU, CHỨNG CỨ KÈM THEO\n${d.files.length?d.files.map((f,i)=>(i+1)+'. '+f).join('\n'):'Chưa liệt kê tệp đính kèm.'}\nMô tả chứng cứ: ${d.evidenceNote||'Không có'}\n\nTôi cam đoan nội dung trình bày trên là trung thực theo hiểu biết của mình và chịu trách nhiệm về thông tin đã cung cấp. Kính đề nghị cơ quan có thẩm quyền tiếp nhận, xem xét và hướng dẫn theo quy định pháp luật.\n\n………, ngày …… tháng …… năm ……\nNgười trình báo / tố giác\n(Ký và ghi rõ họ tên nếu in ra giấy)\n\n${d.name}`;
+}
+function printComplaint(){
+ const d=collectFullReport();
+ if(!d.type||!d.story||!d.name||!d.contact||!d.address){alert('Vui lòng hoàn thành hình thức lừa đảo, diễn biến sự việc và thông tin liên hệ bắt buộc ở các bước trước.');return;}
+ const w=window.open('','_blank');
+ if(!w){alert('Trình duyệt đang chặn cửa sổ bật lên. Hãy cho phép pop-up để xuất PDF.');return;}
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Ho so to giac - La Chan So</title><style>body{font-family:Arial,sans-serif;color:#182b40;line-height:1.7;margin:25mm 22mm}h1{text-align:center;font-size:19px;color:#123e68}h2{font-size:15px;color:#0756a5;margin-top:22px}.line{white-space:pre-wrap;text-align:justify}.small{font-size:12px;color:#52677d}@media print{body{margin:20mm}}</style></head><body><h1>ĐƠN TRÌNH BÁO / TỐ GIÁC<br>VỀ HÀNH VI CÓ DẤU HIỆU LỪA ĐẢO TRÊN KHÔNG GIAN MẠNG</h1><p><b>Kính gửi:</b> Cơ quan có thẩm quyền tiếp nhận, giải quyết tố giác, tin báo về tội phạm.</p><div class="line">'+esc(complaintText(d))+'</div><p class="small">Tài liệu do người khai tự lập thông qua công cụ hỗ trợ Lá Chắn Số. Đây không phải biểu mẫu do Bộ Công an ban hành và không thay thế hướng dẫn của cơ quan tiếp nhận.</p><script>window.onload=()=>window.print()<\/script></body></html>');
+ w.document.close();
+}
+function sendFullReport(){
+ const d=collectFullReport();
+ if(!d.type||!d.story||!d.name||!d.contact||!d.address){alert('Vui lòng hoàn thành các trường bắt buộc ở bước 1 và bước 3.');return;}
+ if(!document.getElementById('rConfirm').checked){alert('Vui lòng xác nhận đã kiểm tra thông tin trước khi mở email.');return;}
+ const body='Kính gửi cơ quan tiếp nhận tố giác về tội phạm,\n\nTôi gửi kèm đơn trình báo/tố giác về sự việc có dấu hiệu lừa đảo trên không gian mạng.\n\nNgười tố giác: '+d.name+'\nĐiện thoại: '+d.contact+'\nEmail: '+(d.email||'Không cung cấp')+'\nĐịa chỉ liên hệ: '+d.address+'\n\nHình thức sự việc: '+d.type+'\nThời gian: '+(d.date||'Chưa xác định')+'\nNền tảng: '+(d.platform||'Không cung cấp')+'\nThiệt hại: '+(d.loss||'Chưa xác định')+' VNĐ\n\nTóm tắt diễn biến:\n'+d.story+'\n\nTệp chứng cứ đã chọn trong Lá Chắn Số (cần tự đính kèm lại):\n'+(d.files.length?d.files.join('\n'):'Chưa chọn tệp')+'\n\nLưu ý: Vui lòng đính kèm PDF đã xuất và các chứng cứ gốc trước khi nhấn Gửi.\n\nTrân trọng.';
+ document.getElementById('reportSuccess').style.display='block';
+ document.getElementById('reportSuccess').textContent='Đã mở yêu cầu soạn email (nếu thiết bị hỗ trợ). Chưa có email nào được gửi. Hãy đính kèm PDF và chứng cứ gốc, kiểm tra địa chỉ nhận rồi tự nhấn Gửi.';
+ openReportEmail('Đơn trình báo / tố giác hành vi có dấu hiệu lừa đảo trên không gian mạng',body);
+}
+goReportStep(0);
+
+/* Khởi tạo nội dung ngay khi các phần tử HTML đã có mặt.
+   Script nằm ở cuối trang nên có thể render trực tiếp; nhánh readyState
+   cũng bảo đảm hoạt động nếu trình duyệt nạp file theo cách khác. */
+function initializeSiteContent(){
+ try { renderBook(); } catch(error) { console.error("Lỗi hiển thị cẩm nang:", error); }
+ try { renderCases(); } catch(error) { console.error("Lỗi hiển thị hồ sơ:", error); }
+ try { renderNewsFeature(); } catch(error) { console.error("Lỗi hiển thị hồ sơ nổi bật:", error); }
+ try { renderScamAlerts(); } catch(error) { console.error("Lỗi hiển thị thư viện cảnh báo:", error); }
+ try { restoreChat(); } catch(error) { console.error("Lỗi khôi phục trò chuyện:", error); }
+}
+if (document.readyState === "loading") {
+ document.addEventListener("DOMContentLoaded", initializeSiteContent, { once:true });
+} else {
+ initializeSiteContent();
+}
+
+
+
+// Điều khiển lật trang bằng phím mũi tên khi đang đọc cẩm nang
+document.addEventListener("keydown",function(event){
+ const guide=document.getElementById("guide");
+ if(!guide || !guide.classList.contains("active"))return;
+ if(event.key==="ArrowRight")changeChapter(1);
+ if(event.key==="ArrowLeft")changeChapter(-1);
+});
+</script>
+
+<!-- NHẠC NỀN LÁ CHẮN SỐ -->
+<div id="backgroundMusicBox">
+  <iframe
+    id="sunoMusicFrame"
+    src="https://suno.com/embed/pKpLgaUwxcsYChR0"
+    allow="autoplay; encrypted-media"
+    loading="eager"
+    title="Nhạc nền Lá Chắn Số">
+  </iframe>
+</div>
+
+<button id="musicToggle" type="button" onclick="toggleBackgroundMusic()">
+  🔊 Tắt nhạc
+</button>
+
+<style>
+#backgroundMusicBox {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+}
+
+#musicToggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 99999;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 30px;
+  padding: 12px 19px;
+  background: linear-gradient(135deg,#0756a5,#071b3a);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,30,70,.3);
+  transition: .25s;
+}
+
+#musicToggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,30,70,.4);
+}
+
+#musicToggle.music-off {
+  background: #64748b;
+}
+</style>
+
+<script>
+let musicIsOn = true;
+
+function toggleBackgroundMusic() {
+  const box = document.getElementById("backgroundMusicBox");
+  const button = document.getElementById("musicToggle");
+
+  if (musicIsOn) {
+    // Xóa iframe để dừng nhạc hoàn toàn
+    box.innerHTML = "";
+    musicIsOn = false;
+    button.innerHTML = "🔇 Bật nhạc";
+    button.classList.add("music-off");
+  } else {
+    // Tạo lại trình phát Suno
+    box.innerHTML = `
+      <iframe
+        src="https://suno.com/embed/pKpLgaUwxcsYChR0"
+        allow="autoplay; encrypted-media"
+        title="Nhạc nền Lá Chắn Số">
+      </iframe>
+    `;
+    musicIsOn = true;
+    button.innerHTML = "🔊 Tắt nhạc";
+    button.classList.remove("music-off");
+  }
+}
+</script>
+</body>
+</html>
